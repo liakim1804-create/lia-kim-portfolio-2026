@@ -131,3 +131,6 @@
 .dz-p8 .dz-p8__name{position:absolute;top:125px;margin:0;font-weight:600;font-size:16px;line-height:1.5;letter-spacing:-.16px;white-space:nowrap}
 .dz-p8 .dz-p8__rule{position:absolute;left:70px;top:175.5px;width:1140px;height:.5px;display:block}
 .dz-p8 .dz-p8__copy{position:absolute;left:70px;top:192px;margin:0;font-weight:500;font-size:12px;line-height:18px;letter-spacing:-.12px;white-space:nowrap}
+
+/* 웹 목업은 시안 자간 유지 */
+[class*="dz-"] * { letter-spacing: inherit; }

@@ -5,7 +5,7 @@
   --muted: rgba(255, 255, 255, 0.5);
   --surface: #191919;
   /* 메인과 동일한 텍스트 위계: small 16 / display 112(max) — 이 두 단계만 사용 */
-  --fs-small: 14px;
+  --fs-small: 15px;
   --fs-display: clamp(32px, 5.834vw, 112px);
   --gutter: clamp(16px, 2.6vw, 50px);
   --gap: clamp(12px, 1.4vw, 27px);
@@ -118,3 +118,58 @@ img { display: block; max-width: 100%; }
 
 /* 영문 작은 텍스트 자간 0 */
 .small-copy:not(.ko) { letter-spacing: 0; }
+
+/* 2026-12 전체 자간 +1% (기존 값에 0.01em 더함) */
+* { letter-spacing: 0.01em; }
+.ko, .ko *, .desc__ko, .desc__ko * { letter-spacing: -0.01em; }
+.display-title, .hero__title, .pain__n, .stats .stat__n, .feat__k, .impact__k, .type__s,
+.display-title *, .hero__title *, .pain__n *, .stats .stat__n *, .feat__k *, .impact__k *, .type__s * { letter-spacing: -0.02em; }
+.small-copy:not(.ko) { letter-spacing: 0.01em; }
+
+/* 상세 정보 목록: 메인 목록과 같은 줄 높이(글자 크기의 2.3배), 첫 줄을 설명 첫 줄과 맞춤 */
+@media (min-width: 701px) {
+  .desc__meta > div { min-height: calc(3.2 * var(--fs-small)); }
+  .desc__meta { margin-top: calc((1.72em - 3.2em) / 2); }
+}
+
+/* 설명 영문: 국문 아래, 보조 위계 */
+.desc__en { display: grid; gap: 1.4em; font-size: var(--fs-small); line-height: 1.6; font-weight: 300; color: var(--muted); }
+.desc__en p { color: rgba(255, 255, 255, 0.62); }
+
+/* 제목은 회색, 내용은 흰색: 한눈에 구분 */
+.desc__meta dt { color: var(--muted); }
+
+/* 간격 4의 배수 정리 (메인 페이지와 같은 바깥 여백 48px) */
+:root { --gutter: clamp(16px, 2.5vw, 48px); --gap: clamp(12px, 1.25vw, 24px); --bar-h: 48px; }
+.bar { padding-top: min(3.3334vw, 64px); }
+.desc__ko, .desc__en { gap: 20px; }
+.to-top { gap: 8px; }
+@media (min-width: 701px) {
+  .desc__meta { margin-top: -12px; }
+}
+
+/* 메인 페이지와 같은 바깥 여백 60px */
+:root { --gutter: clamp(16px, 3.125vw, 60px); }
+.to-top { right: var(--gutter); }
+
+/* 스크롤 중 상단에 마우스를 올려 다시 연 메뉴바: 글자가 읽히게 배경 */
+.bar { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s, background-color 0.3s; }
+.bar.is-peek { background: rgba(15, 15, 15, 0.92); }
+
+/* 스크롤 중 열리는 메뉴바: 위아래 여백 같게 */
+.bar.is-peek, .bar.is-hidden { padding-top: 24px; padding-bottom: 24px; }
+/* 메뉴바는 투명도 없이: 바탕색을 꽉 채우고 위아래로만 움직임 */
+.bar { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.bar.is-peek, .bar.is-hidden { background: var(--background); opacity: 1; }
+.bar.is-hidden { transform: translateY(-100%); }
+.bar.is-peek, .bar.is-hidden { right: 0; } /* 배경을 화면 전체 폭으로 */
+.bar.is-peek { pointer-events: auto; }
+
+/* 제목·로고·메뉴만 Mona Sans SemiExpanded(폭 112.5), SIL OFL — assets/fonts/OFL-MonaSans.txt */
+@font-face { font-family: "Mona Sans SE"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("assets/fonts/mona-sans-semiexpanded-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mona Sans SE"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("assets/fonts/mona-sans-semiexpanded-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+.display-title, .hero__title, .bar, .bar a { font-family: "Mona Sans SE", "Helvetica Neue", Helvetica, Arial, sans-serif; }

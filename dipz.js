@@ -42,7 +42,15 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 (() => {
   const bar = document.querySelector('.bar');
   if (!bar) return;
-  const update = () => bar.classList.toggle('is-hidden', window.scrollY > 40);
+  let near = false; // 마우스가 화면 위쪽에 있는지
+  const update = () => {
+    const scrolled = window.scrollY > 40;
+    bar.classList.toggle('is-hidden', scrolled && !near);
+    bar.classList.toggle('is-peek', scrolled && near);
+  };
+  const track = (value) => { if (value !== near) { near = value; update(); } };
+  window.addEventListener('mousemove', (e) => track(e.clientY < Math.max(96, bar.offsetHeight)), { passive: true });
+  document.documentElement.addEventListener('mouseleave', (e) => { if (e.clientY > 0) track(false); });
   window.addEventListener('scroll', update, { passive: true });
   update();
 })();

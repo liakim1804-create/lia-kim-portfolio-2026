@@ -60,7 +60,7 @@ dd {
 }
 
 .small-copy {
-  font-size: calc(14px / var(--site-scale, 1));
+  font-size: calc(15px / var(--site-scale, 1));
   line-height: 1.24;
   font-weight: 300;
 }
@@ -83,7 +83,6 @@ dd {
   opacity: 0.6;
 }
 
-
 .rule--hero,
 .rule--works,
 .rule--contact,
@@ -100,7 +99,7 @@ dd {
 
 /* 캔버스 밖 요소도 사이트 폰트·굵기·크기 그대로 (작은 텍스트 14px/300, 제목 400) */
 .bar { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; }
-.bar .small-copy, .bar a { font-size: 14px; font-weight: 400; }
+.bar .small-copy, .bar a { font-size: 15px; font-weight: 400; }
 
 /* ---------- fixed nav ---------- */
 .bar {
@@ -126,7 +125,7 @@ dd {
 /* ---------- hero (원래 사이트와 동일: 인덱스 표 + 큰 타이틀) ---------- */
 .identity {
   position: absolute;
-  top: calc(62px + 17.36px / var(--site-scale, 1)); /* 고정 메뉴바 로고(LIA KIM) 바로 아래 줄 */
+  top: calc(62px + 18.6px / var(--site-scale, 1)); /* 고정 메뉴바 로고(LIA KIM) 바로 아래 줄 */
   left: 50px;
 }
 
@@ -148,7 +147,7 @@ dd {
   display: grid;
   align-items: center;
   width: 900px;
-  height: max(32.3px, calc(2.3 * 14px / var(--site-scale, 1)));
+  height: max(32.3px, calc(2.3 * 15px / var(--site-scale, 1)));
   border-bottom: 0.3px solid var(--rule);
 }
 
@@ -170,7 +169,7 @@ dd {
   position: absolute;
   left: -306px;
   width: 904px;
-  height: max(32.3px, calc(2.3 * 14px / var(--site-scale, 1)));
+  height: max(32.3px, calc(2.3 * 15px / var(--site-scale, 1)));
   border-bottom: 0.3px solid var(--rule);
 }
 
@@ -193,67 +192,9 @@ dd {
   white-space: nowrap;
 }
 
-#about {
-  position: absolute;
-  inset: calc(1010px + var(--hx)) 0 auto;
-  height: 745px;
-}
-
 .section-number {
   position: absolute;
   left: 50px;
-}
-
-#about .section-number { top: 16px; }
-.about-title { top: 28px; left: 50px; }
-
-.about-left { position: absolute; top: 190px; left: 1050px; width: 450px; }
-.about-intro {
-  margin: 0 0 130px;
-  width: 340px;
-  font-family: Pretendard, "Apple SD Gothic Neo", sans-serif;
-  font-size: calc(14px / var(--site-scale, 1));
-  line-height: 1.72;
-  font-weight: 300;
-  letter-spacing: -0.02em;
-  word-break: keep-all;
-  text-wrap: balance;
-  color: #fff;
-}
-
-.profile-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  top: 190px;
-  left: 660px;
-  width: 287.5px;
-  height: 383.3px;
-  border-radius: 8px;
-  background: #353535;
-  font-size: calc(14px / var(--site-scale, 1));
-  line-height: 1.24;
-}
-
-.about-facts {
-  position: relative;
-  width: max-content;
-  min-width: 450px;
-  line-height: 1;
-}
-
-.about-facts > div {
-  display: grid;
-  grid-template-columns: 110px 1fr;
-  align-items: center;
-  height: max(32.3px, calc(2.3 * 14px / var(--site-scale, 1)));
-  border-bottom: 0.3px solid var(--rule);
-}
-
-.about-facts dt,
-.about-facts dd {
-  white-space: nowrap;
 }
 
 #works {
@@ -281,7 +222,7 @@ dd {
   grid-template-columns: 1fr auto;
   align-items: center;
   width: 520px;
-  height: max(32.3px, calc(2.3 * 14px / var(--site-scale, 1)));
+  height: max(32.3px, calc(2.3 * 15px / var(--site-scale, 1)));
   border-bottom: 0.3px solid var(--rule);
   color: var(--muted);
   font: inherit;
@@ -309,8 +250,8 @@ dd {
 .wcard2 { display: block; }
 .wcard2[hidden] { display: none; }
 .works-grid.is-refresh .wcard2 { animation: wfade .5s ease backwards; }
-@keyframes wfade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.wthumb { position: relative; display: block; width: 100%; aspect-ratio: 100 / 75; overflow: hidden; border-radius: 8px; background: #191919; }
+@keyframes wfade { from { opacity: 0; } to { opacity: 1; transform: none; } }
+.wthumb { position: relative; display: block; width: 100%; aspect-ratio: 100 / 75; overflow: hidden; background: #191919; }
 .wthumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
 .wthumb--mark img { object-fit: contain; padding: 22% 38%; box-sizing: border-box; }
 .wthumb--momen img { object-position: 78% 50%; }
@@ -319,7 +260,8 @@ dd {
 .wcard2 { transition: transform .6s cubic-bezier(.22, 1, .36, 1); transform-origin: 50% 40%; }
 .wthumb { transition: border-radius .6s cubic-bezier(.22, 1, .36, 1), clip-path 1.1s cubic-bezier(.22, 1, .36, 1); }
 .wthumb::after { content: ''; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); opacity: 0; transition: opacity .5s ease; pointer-events: none; }
-a.wcard2:hover .wthumb::after { opacity: 1; }
+/* 호버한 카드는 밝게 두고 나머지 카드를 어둡게 */
+.works-grid:has(.wcard2:hover) .wcard2:not(:hover) .wthumb::after { opacity: 1; }
 /* 스크롤 등장: 썸네일이 아래에서 열리듯 나타나고 텍스트가 이어서 올라옴 */
 .wcard2 { transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1); }
 .works-grid.is-armed .wcard2:not(.in) { opacity: 0; transform: translateY(70px); }
@@ -328,11 +270,11 @@ a.wcard2:hover .wthumb::after { opacity: 1; }
 .wmeta { transition: opacity .8s ease .35s, transform .8s cubic-bezier(.22, 1, .36, 1) .35s; }
 .wcard2 .wthumb img { transition: transform 1.4s cubic-bezier(.22, 1, .36, 1); }
 .works-grid.is-armed .wcard2:not(.in) .wthumb img { transform: scale(1.25); }
-.wmeta { display: grid; gap: calc(14px / var(--site-scale, 1)); margin-top: calc(14px / var(--site-scale, 1)); line-height: 1.24; }
+.wmeta { display: grid; gap: calc(15px / var(--site-scale, 1)); margin-top: calc(15px / var(--site-scale, 1)); line-height: 1.24; }
 .wmeta strong { font-weight: 400; color: #fff; font-size: calc(18px / var(--site-scale, 1)); line-height: 1.2; }
 .wmeta__desc { color: var(--muted); }
 .wmeta__tags { display: flex; flex-wrap: wrap; gap: calc(6px / var(--site-scale, 1)); }
-.wmeta__tags span { font-size: calc(12px / var(--site-scale, 1)); line-height: 1; padding: calc(6px / var(--site-scale, 1)) calc(9px / var(--site-scale, 1)); border-radius: calc(4px / var(--site-scale, 1)); background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.7); }
+.wmeta__tags span { font-size: calc(14px / var(--site-scale, 1)); line-height: 1; padding: calc(6px / var(--site-scale, 1)) calc(9px / var(--site-scale, 1)); border-radius: calc(4px / var(--site-scale, 1)); background: rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.7); }
 
 #works > .section-number { top: 16px; }
 .works-title { top: 28px; left: 1350px; } /* 필터와 좌측 정렬 */
@@ -432,7 +374,7 @@ a.wcard2:hover .wthumb::after { opacity: 1; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: max(32.3px, calc(2.3 * 14px / var(--site-scale, 1)));
+  height: max(32.3px, calc(2.3 * 15px / var(--site-scale, 1)));
   border-bottom: 0.3px solid var(--rule);
 }
 
@@ -495,7 +437,7 @@ a.wcard2:hover .wthumb::after { opacity: 1; }
 .to-top-fixed {
   position: fixed; right: 40px; bottom: 40px; z-index: 100;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: 999px;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 300; line-height: 1;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 300; line-height: 1;
   color: #fff; background: rgba(255, 255, 255, 0.16);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transition: background 0.3s, color 0.3s;
@@ -507,6 +449,416 @@ a.wcard2:hover .wthumb::after { opacity: 1; }
 /* 영문 작은 텍스트 자간 0 */
 .small-copy:not(.ko) { letter-spacing: 0; }
 
-
 /* 섹션 제목: DFY "VIEW ALL WORKS" 크기(1920px 기준 약 37.5px, 자간 -0.04em)에 맞춤 */
-.about-title, .works-title, .contact-title { font-size: 37.5px; letter-spacing: -0.04em; }
+.works-title, .contact-title { font-size: 37.5px; letter-spacing: -0.04em; }
+
+/* =========================================================
+   2026-12 DFY처럼 섹션 간격을 크게. 섹션 제목만 키우고 본문 크기는 기존대로.
+   섹션 높이는 고정값 없이 내용에 맞춰 자동 (script.js가 측정)
+   ========================================================= */
+.site { height: auto; }
+.rule { display: none; }
+#top { display: block; height: 1010px; } /* 히어로 ↔ Works 간격: 늘리려면 이 값만 키우기 */
+#works, #contact { position: relative; inset: auto; height: auto; }
+.works-title, .contact-title { top: 120px; font-size: calc(40px / var(--site-scale, 1)); }
+
+/* works */
+#works { padding: 120px 0 400px; }
+.works-body { position: relative; top: auto; margin-top: 240px; }
+.works-filter { margin-bottom: 260px; }
+.works-grid { row-gap: 260px; }
+
+/* contact */
+#contact { height: 460px; }
+#contact .contact-title { top: 100px; }
+.contact-list { bottom: 100px; }
+.copyright { bottom: 108px; }
+
+.site { overflow: visible; }
+.to-top-fixed { background: rgba(70, 70, 70, 0.82); }
+
+/* 2026-12 전체 자간 +1% (기존 값에 0.01em 더함) */
+* { letter-spacing: 0.01em; }
+.display-title, .display-title * { letter-spacing: -0.02em; }
+
+.works-title, .contact-title { letter-spacing: -0.03em; }
+.small-copy:not(.ko) { letter-spacing: 0.01em; }
+
+/* 흰 배경(Contact) 본문은 한 단계 굵게: 300 → 400 */
+#contact .small-copy { font-weight: 400; }
+
+/* ---------- About 단독 페이지 ---------- */
+
+/* ---------- Works 위 소개: 한 줄 설명 + About 버튼 (DFY 스타일) ---------- */
+
+/* 본문 16px에 맞춘 칸 너비 */
+.index-row--project { grid-template-columns: 1fr auto; width: 594px; }
+.index-row--project::after { width: 900px; }
+
+/* 프로필 사진 (3:4) */
+
+/* Polaroid 썸네일: 원본 비율(3:2)로 잘림 없이 */
+.wcard2 .wthumb--polaroid { aspect-ratio: 3 / 2; }
+.wthumb--polaroid img { object-position: 50% 50%; }
+
+/* Works 카드 부제: 서비스명 바로 아래 한 줄 */
+.wmeta .wmeta__desc { margin-top: calc(-6px / var(--site-scale, 1)); font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.01em; font-size: calc(15px / var(--site-scale, 1)); line-height: 1.4; color: rgba(255, 255, 255, 0.62); }
+
+/* Parallax 썸네일: 원본 비율(4:3)로 잘림 없이 */
+.works-grid .wcard2 .wthumb.wthumb--parallax { aspect-ratio: 4 / 3; }
+
+/* 태그도 버튼(About Me, TOP)과 같은 알약 곡률 */
+.wmeta__tags span { border-radius: 999px; padding-left: calc(12px / var(--site-scale, 1)); padding-right: calc(12px / var(--site-scale, 1)); }
+
+/* =========================================================
+   Works: 1:2 / 2:1 두 줄 배치. 윗선을 맞추고 비율은 3:2로 통일
+   ========================================================= */
+/* 반반(896px)으로 시작, 마우스를 올린 카드가 넓어지고 옆 카드는 좁아짐 */
+.works-grid { display: flex; flex-wrap: wrap; column-gap: 28px; row-gap: 180px; }
+.works-grid .wcard2 { flex: 1 1 600px; min-width: 0; margin-top: 0;
+  transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1), flex-grow .7s cubic-bezier(.22, 1, .36, 1), flex-basis .7s cubic-bezier(.22, 1, .36, 1); }
+.works-grid .wcard2:hover { flex-grow: 4; }
+.wcard2.slot-a { order: 1; }
+.wcard2.slot-b { order: 2; }
+.wcard2.slot-c { order: 3; }
+.wcard2.slot-d { order: 4; }
+/* 필터로 한 줄에 하나만 남으면 꽉 채우지 않고 절반 크기 유지 */
+.works-grid:not(:has(.slot-b)) .wcard2.slot-a,
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c { flex: 0 0 896px; }
+.works-grid:not(:has(.slot-b)) .wcard2.slot-a:hover,
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 1074px; }
+/* 높이는 고정: 폭만 바뀌어서 아래 줄이 밀리지 않음 */
+.works-grid .wcard2 .wthumb.wthumb { aspect-ratio: auto; height: 597px; }
+.works-grid .wthumb--mark img { padding: 190px 0; }
+/* 썸네일 안 이미지가 프레임보다 살짝 크게: 스크롤할 때 안에서 움직일 여유 */
+.works-grid .wthumb:not(.wthumb--mark) img { scale: 1.08; object-position: 50% 50%; }
+/* 제목·필터의 왼쪽 선을 2행 우측 카드에 맞춤 */
+.works-title { left: 1290px; }
+#works .works-filter { margin-left: 1290px; width: 580px; }
+#works .works-filter button { width: 580px; }
+
+/* 섹션 제목을 히어로 제목(LIA'S ARCHIVE)과 같은 크기로 + 커진 만큼 여백 확대 */
+.works-title, .contact-title { font-size: 112px; letter-spacing: -0.02em; }
+.works-title { top: 180px; }
+#works .works-body { margin-top: 400px; }
+#contact { height: 620px; }
+#contact .contact-title { top: 140px; }
+
+/* Contact: 위 여백을 아래 여백과 같게 (눈에 보이는 글자 기준) */
+#contact { height: 579px; }
+#contact .contact-title { top: 99px; }
+
+/* 서비스명과 부제 사이 간격 */
+.wmeta .wmeta__desc { margin-top: calc(-11px / var(--site-scale, 1)); }
+
+/* =========================================================
+   간격 4의 배수 정리 (1920px 화면 기준). 바깥 여백 48px
+   ========================================================= */
+.bar { padding: min(3.3334vw, 64px) clamp(16px, 2.5vw, 48px) 12px; }
+.identity { left: 48px; top: calc(64px + 20px / var(--site-scale, 1)); }
+.edition { left: 48px; top: calc(64px + 72px / var(--site-scale, 1)); }
+
+.contact-list { left: 48px; width: 748px; }
+#contact .contact-title, .copyright { right: 48px; }
+.hero-title { right: 48px; top: 880px; }
+#top { height: 1008px; }
+
+/* 히어로 목록: 972px부터 900px */
+.index { left: 972px; }
+.index-row--section { grid-template-columns: 152px 1fr; }
+.index-row--project { margin-left: 304px; width: 596px; }
+.index-row--project::after { left: -304px; width: 900px; }
+
+/* 목록 줄 높이 36px */
+.index-row, .index-row--project::after, .contact-list > a, .contact-list > div, #works .works-filter button { height: calc(36px / var(--site-scale, 1)); }
+
+/* Works: 900 + 24 + 900, 제목·필터는 히어로 목록의 프로젝트 열에 맞춤 */
+.works-grid { margin-left: 48px; width: 1824px; column-gap: 24px; }
+.works-grid:not(:has(.slot-b)) .wcard2.slot-a,
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c { flex-basis: 900px; }
+.works-grid:not(:has(.slot-b)) .wcard2.slot-a:hover,
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 1080px; }
+.works-grid .wcard2 .wthumb.wthumb { height: 600px; }
+.works-grid .wthumb--mark img { padding: 192px 0; }
+.works-title { left: 1276px; }
+#works .works-filter { margin-left: 1276px; width: 596px; }
+#works .works-filter button { width: 596px; }
+
+/* 카드 텍스트와 알약 */
+.wmeta { gap: calc(16px / var(--site-scale, 1)); margin-top: calc(16px / var(--site-scale, 1)); }
+.wmeta .wmeta__desc { margin-top: calc(-12px / var(--site-scale, 1)); }
+.wmeta__tags { gap: calc(8px / var(--site-scale, 1)); }
+.wmeta__tags span { padding-top: calc(8px / var(--site-scale, 1)); padding-bottom: calc(8px / var(--site-scale, 1)); }
+.to-top-fixed { gap: 8px; }
+
+/* Contact */
+#contact { height: 580px; }
+#contact .contact-title { top: 100px; }
+
+/* About */
+
+/* =========================================================
+   Works 흐름: 큰 카드(스크롤하면 풀스크린) → WORKS 제목 → 필터와 전체 목록
+   ========================================================= */
+
+.showcase { position: relative; height: 280vh; }
+.showcase__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.showcase__frame { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: block; overflow: hidden;
+  width: min(95vw, 1824px); height: min(60.8vw, 88vh); background: #191919; color: #fff;
+  opacity: 0; transform: translateY(64px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+.showcase__frame.in { opacity: 1; transform: none; }
+.showcase__slides, .showcase__slide { position: absolute; inset: 0; display: block; }
+.showcase__slide { z-index: 0; visibility: hidden; background: #191919; }
+.showcase__slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.showcase__slide--mark img { object-fit: contain; padding: 28vh 0; box-sizing: border-box; }
+.showcase__slide.is-active { visibility: visible; z-index: 2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase { height: auto; }
+  .showcase__frame { opacity: 1; transform: none; transition: none; }
+}
+
+.to-top-fixed.is-covered { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Contact 목록 선: 다른 목록처럼 가늘게 보이되 줄이 빠지지 않게 */
+#contact .contact-list > a { border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+
+#contact { position: relative; }
+
+/* =========================================================
+   바깥 여백 60px (1920px 기준). 12칸: 칸 128, 간격 24, 시작선 60 + 152n
+   ========================================================= */
+.bar { padding-left: clamp(16px, 3.125vw, 60px); padding-right: clamp(16px, 3.125vw, 60px); }
+.identity, .edition, .contact-list { left: 60px; }
+.hero-title, #contact .contact-title, .copyright { right: 60px; }
+
+.index, .index-row { width: 888px; }
+.index-row--project { width: 584px; }
+.index-row--project::after { width: 888px; }
+.works-grid { margin-left: 60px; width: 1800px; }
+.works-grid:not(:has(.slot-b)) .wcard2.slot-a,
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c { flex-basis: 888px; }
+.works-grid:not(:has(.slot-b)) .wcard2.slot-a:hover,
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 1060px; }
+.works-grid .wcard2 .wthumb.wthumb { height: 592px; }
+#works .works-filter, #works .works-filter button { width: 584px; }
+.showcase__frame { width: min(93.75vw, 1800px); }
+
+.to-top-fixed { right: clamp(16px, 3.125vw, 60px); }
+
+/* 카드 부제: 국문 아래에 영문 (한 단계 옅게) */
+.wmeta .wmeta__en { margin-top: calc(-12px / var(--site-scale, 1)); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; font-size: calc(15px / var(--site-scale, 1)); line-height: 1.4; letter-spacing: 0; color: rgba(255, 255, 255, 0.45); }
+/* 카드 텍스트 간격: 제목–국문 8px, 국문–영문 0px(줄간격만) */
+.wmeta .wmeta__desc { margin-top: calc(-8px / var(--site-scale, 1)); }
+.wmeta .wmeta__en { margin-top: calc(-16px / var(--site-scale, 1)); }
+
+/* =========================================================
+   About (메인 페이지, 히어로 아래). 12칸 그리드: 제목 1칸 / 소개·정보 5~8칸 / 사진 11~12칸
+   사진 윗선 = ABOUT 글자 윗선, 원본 비율 3:4
+   ========================================================= */
+#about { position: relative; height: 1140px; }
+.about-title { position: absolute; top: 180px; left: 60px; margin: 0; font-size: 112px; letter-spacing: -0.02em; }
+.about-copy { position: absolute; top: 460px; left: 668px; display: grid; gap: calc(24px / var(--site-scale, 1));
+  font-size: calc(15px / var(--site-scale, 1)); line-height: 1.68; font-weight: 300; white-space: nowrap; }
+.about-copy p { margin: 0; }
+.about-copy .ko { font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.01em; color: #fff; }
+.about-copy [lang="en"] { color: rgba(255, 255, 255, 0.62); }
+.about-facts { position: absolute; top: calc(980px - 108px / var(--site-scale, 1)); left: 668px; width: max(584px, calc(430px / var(--site-scale, 1))); margin: 0; line-height: 1; }
+.about-facts > div { display: grid; grid-template-columns: clamp(calc(84px / var(--site-scale, 1)), calc(584px - 340px / var(--site-scale, 1)), 152px) 1fr; align-items: center;
+  height: calc(36px / var(--site-scale, 1)); border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
+.about-facts dt { color: rgba(255, 255, 255, 0.5); }
+.about-facts dt, .about-facts dd { margin: 0; white-space: nowrap; }
+.profile-photo { position: absolute; top: 196px; left: 1580px; width: 280px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+
+#contact { position: relative; }
+
+/* 카드 부제: 국문 오른쪽에 영문 (기준선 맞춤) */
+.wmeta { grid-template-columns: auto auto; justify-content: start; align-items: baseline; column-gap: calc(12px / var(--site-scale, 1)); }
+.wmeta strong { grid-column: 1 / -1; }
+.wmeta .wmeta__desc, .wmeta .wmeta__en { margin-top: calc(-8px / var(--site-scale, 1)); }
+
+/* 사진 윗선 = 소개 국문 글자 윗선 (줄 상자 위 여백 6px 보정) */
+.profile-photo { top: calc(460px + 6px / var(--site-scale, 1)); }
+
+/* 국문 | 영문 구분선: 얇은 세로선, 양옆 12px */
+.wmeta .wmeta__en::before { content: ''; display: inline-block; width: 1px; height: calc(12px / var(--site-scale, 1)); margin-right: calc(12px / var(--site-scale, 1)); vertical-align: calc(-1px / var(--site-scale, 1)); background: rgba(255, 255, 255, 0.32); }
+
+/* About에서 멈췄을 때 아래 큰 카드가 보이지 않게: 최소 한 화면 높이 */
+#about { height: max(1140px, calc(100vh / var(--site-scale, 1))); }
+
+#works { position: relative; }
+
+/* =========================================================
+   섹션 간격 통일: 히어로·About·Works·Contact 사이 약 320px (1920px 화면, 글자 기준)
+   ========================================================= */
+#top { height: 1140px; }
+#about { height: 1104px; }
+/* 큰 카드가 보일 때만: About에서 멈추면 카드가 안 보이게 */
+body:has(.showcase:not([hidden])) #about { height: max(1104px, calc(100vh / var(--site-scale, 1))); }
+.about-title, .works-title, #contact .contact-title { top: 144px; }
+.about-copy { top: 424px; }
+.profile-photo { top: calc(424px + 6px / var(--site-scale, 1)); }
+.about-facts { top: calc(944px - 108px / var(--site-scale, 1)); }
+#works { padding: 84px 0 156px; }
+#contact { height: 624px; }
+
+/* =========================================================
+   섹션 간격 확대 (선 없이도 구분되게): 약 320px → 480px
+   ========================================================= */
+#top { height: 1300px; }
+#about { height: 1264px; }
+body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(--site-scale, 1))); }
+#works { padding-bottom: 316px; }
+
+/* =========================================================
+   섹션별 등장 인터랙션
+   ========================================================= */
+/* 큰 제목: 왼쪽에서 오른쪽으로 드러남 */
+.fx .rise { display: inline-block; clip-path: inset(-10% 102% -10% -2%); transition: clip-path 1.3s cubic-bezier(.77, 0, .18, 1); }
+.fx .is-in .rise { clip-path: inset(-10% -2% -10% -2%); }
+
+/* 히어로: 목록이 왼쪽에서 한 줄씩 뻗어 나옴 */
+.fx .index-row { opacity: 0; translate: -32px 0; transition: opacity .7s ease, translate .8s cubic-bezier(.22, 1, .36, 1), color .3s;
+  transition-delay: calc(.3s + var(--i) * .08s), calc(.3s + var(--i) * .08s), 0s; }
+.fx .is-in .index-row { opacity: 1; translate: 0 0; }
+.fx .identity, .fx .edition { opacity: 0; transition: opacity 1s ease .2s; }
+.fx .is-in .identity, .fx .is-in .edition { opacity: 1; }
+
+/* About: 소개 글과 사진은 서서히, 표는 선이 그어지며 한 줄씩 */
+.fx .about-copy p { opacity: 0; transition: opacity 1s ease .25s; }
+.fx .about-copy p + p { transition-delay: .42s; }
+.fx .is-in .about-copy p { opacity: 1; }
+.fx .profile-photo { opacity: 0; transition: opacity 1.2s ease .2s; }
+.fx .is-in .profile-photo { opacity: 1; }
+.fx .about-facts > div, .fx #contact .contact-list > a { position: relative; border-bottom-color: transparent; opacity: 0; }
+.fx .about-facts > div { translate: -32px 0; transition: opacity .7s ease, translate .9s cubic-bezier(.22, 1, .36, 1); transition-delay: calc(.6s + var(--i) * .14s); }
+.fx .about-facts > div::after, .fx #contact .contact-list > a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: rgba(255, 255, 255, 0.24);
+  scale: 0 1; transform-origin: left; transition: scale 1.1s cubic-bezier(.77, 0, .18, 1); transition-delay: calc(.7s + var(--i) * .14s); }
+.fx .is-in .about-facts > div { opacity: 1; translate: 0 0; }
+
+/* Works: 필터가 오른쪽에서 한 줄씩 (카드는 기존처럼 한 줄씩 등장) */
+.fx #works .works-filter button { opacity: 0; translate: 48px 0; transition: opacity .7s ease, translate .9s cubic-bezier(.22, 1, .36, 1), color .3s;
+  transition-delay: calc(.35s + var(--i) * .12s), calc(.35s + var(--i) * .12s), 0s; }
+.fx #works.is-in .works-filter button { opacity: 1; translate: 0 0; }
+
+/* Contact: 연락처가 왼쪽에서 한 줄씩, 선이 이어서 그어짐 */
+.fx #contact .contact-list > a { translate: -32px 0; transition: opacity .7s ease, translate .9s cubic-bezier(.22, 1, .36, 1), color .3s;
+  transition-delay: calc(.35s + var(--i) * .14s), calc(.35s + var(--i) * .14s), 0s; }
+.fx #contact .contact-list > a::after { transition-delay: calc(.5s + var(--i) * .14s); }
+.fx #contact.is-in .contact-list > a { opacity: 1; translate: 0 0; }
+.fx .is-in .about-facts > div::after, .fx #contact.is-in .contact-list > a::after { scale: 1 1; }
+.fx .copyright { opacity: 0; transition: opacity 1s ease .9s; }
+.fx .is-in .copyright { opacity: 1; }
+
+/* 스크롤 중 상단에 마우스를 올려 다시 연 메뉴바: 글자가 읽히게 배경 */
+.bar { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s, background-color 0.3s; }
+.bar.is-peek { background: rgba(15, 15, 15, 0.92); }
+
+/* 카드 칩: 평소에는 숨기고, 카드에 마우스를 올리면 부제 아래에 차례로 표시 (자리는 비워 둬서 밀림 없음) */
+.wmeta .wmeta__tags { grid-column: 1 / -1; }
+.wmeta__tags span { opacity: 0; translate: 0 -8px; transition: opacity .35s ease, translate .45s cubic-bezier(.22, 1, .36, 1); }
+.wcard2:hover .wmeta__tags span, .wcard2:focus-visible .wmeta__tags span { opacity: 1; translate: 0 0; }
+.wcard2:hover .wmeta__tags span + span, .wcard2:focus-visible .wmeta__tags span + span { transition-delay: .06s; }
+@media (hover: none) { .wmeta__tags span { opacity: 1; translate: 0 0; } }
+
+/* 히어로·필터의 선도 옆으로 그어짐 */
+.fx .index-row--section:not(.index-row--last) { position: relative; border-bottom-color: transparent; }
+.fx .index-row--section:not(.index-row--last)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.3px; border-bottom: 0.3px solid var(--rule); }
+.fx .index-row::after { scale: 0 1; transform-origin: left; transition: scale 1.1s cubic-bezier(.77, 0, .18, 1); transition-delay: calc(.4s + var(--i) * .08s); }
+.fx .is-in .index-row::after { scale: 1 1; }
+.fx #works .works-filter button:not(:last-child) { position: relative; border-bottom-color: transparent; }
+.fx #works .works-filter button:not(:last-child)::after { content: ''; position: absolute; left: 0; right: 0; bottom: -0.3px; border-bottom: 0.3px solid var(--rule);
+  scale: 0 1; transform-origin: left; transition: scale 1.1s cubic-bezier(.77, 0, .18, 1); transition-delay: calc(.5s + var(--i) * .12s); }
+.fx #works.is-in .works-filter button::after { scale: 1 1; }
+.fx #works .works-filter button { translate: -48px 0; }
+.fx #works.is-in .works-filter button { translate: 0 0; }
+
+/* Works 카드: 썸네일은 움직임 없이 서서히 나타남 */
+.works-grid.is-armed .wcard2:not(.in) { transform: none; }
+.works-grid.is-armed .wcard2:not(.in) .wthumb { clip-path: none; }
+.works-grid.is-armed .wcard2:not(.in) .wthumb img { transform: none; }
+.works-grid.is-armed .wcard2:not(.in) .wmeta { transform: translateX(-24px); }
+.wmeta__tags span { translate: -12px 0; }
+.wcard2:hover .wmeta__tags span, .wcard2:focus-visible .wmeta__tags span { translate: 0 0; }
+@media (hover: none) { .wmeta__tags span { translate: 0 0; } }
+
+/* 칩 곡률: 처음 형태(4px)로 */
+.wmeta .wmeta__tags span { border-radius: calc(4px / var(--site-scale, 1)); }
+
+/* 스크롤 중 열리는 메뉴바: 위아래 여백 같게 */
+.bar.is-peek, .bar.is-hidden { padding-top: 24px; padding-bottom: 24px; }
+/* 메뉴바는 투명도 없이: 바탕색을 꽉 채우고 위아래로만 움직임 */
+.bar { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.bar.is-peek, .bar.is-hidden { background: var(--background); opacity: 1; }
+.bar.is-hidden { transform: translateY(-100%); }
+
+/* =========================================================
+   히어로를 길게: 제목은 첫 화면 아래쪽, 그 뒤로 여유 공간
+   ========================================================= */
+#top { height: calc(100vh / var(--site-scale, 1) + 480px); min-height: 1500px; }
+.hero-title { top: max(880px, calc(100vh / var(--site-scale, 1) - 208px)); }
+
+/* =========================================================
+   쫀득한 인터랙션: 살짝 지나쳤다가 돌아오는 탄성
+   ========================================================= */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+.works-grid .wcard2 { transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1), flex-grow 1s cubic-bezier(.34, 1.42, .5, 1), flex-basis 1s cubic-bezier(.34, 1.42, .5, 1); }
+.wmeta__tags span { scale: .8; transition: opacity .3s ease, translate .6s var(--spring), scale .6s var(--spring); }
+.wcard2:hover .wmeta__tags span, .wcard2:focus-visible .wmeta__tags span { scale: 1; }
+@media (hover: none) { .wmeta__tags span { scale: 1; } }
+
+/* 목록에 올리면 이름이 옆으로 튕기듯 밀림 */
+.index-row span, .contact-list > a > span, .works-filter button > span { transition: translate .6s var(--spring); }
+.index-row:hover span:first-child, .contact-list > a:hover > span:first-child, .works-filter button:hover > span:first-child { translate: calc(16px / var(--site-scale, 1)) 0; }
+.index-row:hover span:last-child, .contact-list > a:hover > span:last-child, .works-filter button:hover > span:last-child { translate: calc(-8px / var(--site-scale, 1)) 0; }
+.index-row--section:hover span:last-child { translate: calc(16px / var(--site-scale, 1)) 0; }
+
+.chewy .magnet { transition: translate .7s var(--spring), color .3s, background .3s, opacity .3s; }
+.chewy .bar__logo, .chewy .bar__nav a { display: inline-block; }
+.chewy .wthumb { cursor: none; }
+.view-cursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; }
+.view-cursor span { position: absolute; left: -44px; top: -44px; display: grid; place-items: center; width: 88px; height: 88px; border-radius: 999px; background: #fff; color: #0f0f0f;
+  font: 400 15px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; scale: 0; transition: scale .6s var(--spring); }
+.view-cursor.on span { scale: 1; }
+.to-top-fixed.is-top { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* 제목·로고·메뉴만 Mona Sans SemiExpanded(폭 112.5), SIL OFL — assets/fonts/OFL-MonaSans.txt */
+@font-face { font-family: "Mona Sans SE"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("assets/fonts/mona-sans-semiexpanded-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Mona Sans SE"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("assets/fonts/mona-sans-semiexpanded-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+.display-title, .about-title, .works-title, #contact .contact-title, .bar, .bar a { font-family: "Mona Sans SE", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+/* 메뉴는 오른쪽 끝, 가운데 그리드(12칸 중 7열 시작 972px, 히어로 제목과 같은 선)에는 직함 */
+.bar__role { position: absolute; left: calc(50% + min(0.625%, 12px)); font-size: 15px; font-weight: 400; white-space: nowrap; }
+@media (max-width: 700px) { .bar__role { display: none; } } /* 좁은 화면은 메뉴와 겹쳐서 숨김 */
+.index[hidden] { display: none; }
+
+/* 히어로 제목: 세 줄로 쌓고 왼쪽 끝을 가운데 그리드(972px, 메뉴와 같은 선)에 맞춤 */
+.hero-title { left: 972px; right: auto; top: var(--hero-top); font-weight: 400; line-height: 1; text-align: left; }
+/* 히어로 높이 위치: 제목과 왼쪽 작은 글의 윗선(대문자 상단)을 맞춤 */
+#top { --hero-top: calc(100vh / var(--site-scale, 1) - 384px); } /* 제목·썸네일 아랫선이 화면 아래에서 60px(좌우 여백과 같음) */
+.identity { top: calc(var(--hero-top) + 17px - 6px / var(--site-scale, 1)); }
+.edition { top: calc(var(--hero-top) + 17px + 46px / var(--site-scale, 1)); }
+
+/* 히어로: 소개 문장은 왼쪽 그리드(60px)의 로고 아래, 왼쪽 그리드의 썸네일 사각형(3칸 432px)은 제목 윗선·아랫선에 맞춤 */
+.identity[hidden] { display: none; }
+.edition { left: 60px; top: calc(64px + 64px / var(--site-scale, 1)); } /* 고정 메뉴바 로고(LIA KIM) 윗선에서 64px 아래 */
+.hero-thumb { position: absolute; left: 60px; top: calc(var(--hero-top) + 14px); width: 432px; height: 310px; overflow: hidden; background: #191919; }
+.hero-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.hero-thumb img.is-mark { object-fit: contain; padding: 24% 0; box-sizing: border-box; }
+.hero-thumb img.is-active { visibility: visible; }
+.fx .hero-thumb { opacity: 0; transition: opacity 1s ease .2s; }
+.fx .is-in .hero-thumb { opacity: 1; }
+
+/* ---------- 히어로 → About 사이: 썸네일 사각형이 스크롤에 맞춰 풀스크린 프리뷰로 커짐 (script.js) ---------- */
+.has-preview #top { height: calc(260vh / var(--site-scale, 1)); min-height: 0; } /* 커지기 1화면 + 머무르기 0.6화면 + 올라가기 1화면 */
+.has-preview .hero-thumb { visibility: hidden; } /* 시작 위치만 잡아주는 자리 */
+.hero-preview { position: fixed; left: 0; top: 0; z-index: 60; overflow: hidden; background: #191919; pointer-events: none; opacity: 0; transition: opacity 1s ease .2s; }
+.hero-preview.in { opacity: 1; }
+.hero-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
+.hero-preview img.is-mark { inset: 30%; width: 40%; height: 40%; object-fit: contain; }
+.hero-preview img.is-active { visibility: visible; }
+.has-preview #about { margin-top: 320px; } /* 프리뷰 → ABOUT 간격을 About → WORKS 간격(약 480px)과 같게 */

@@ -4,66 +4,82 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lia Kim — Portfolio 2026</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261201-aboutgap" />
   </head>
   <body>
     <header class="bar small-copy">
       <a class="bar__logo" href="#top">LIA KIM</a>
+      <span class="bar__role">UI/UX DESIGNER</span>
       <nav class="bar__nav" aria-label="Main">
         <a href="#about">About</a>
         <a href="#works">Works</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
-    <main class="viewport" aria-label="Lia Kim Portfolio">
+    <main aria-label="Lia Kim Portfolio">
+    <div class="viewport">
       <div class="site" data-node-id="454:1271">
         <div class="rule rule--hero" aria-hidden="true"></div>
         <div class="rule rule--works" aria-hidden="true"></div>
         <div class="rule rule--contact" aria-hidden="true"></div>
         <header id="top">
-          <p class="identity small-copy">UI/UX Designer</p>
+          <p class="identity small-copy" hidden>UI/UX Designer</p><!-- 숨김: hidden을 지우면 다시 보임 -->
+          <div class="hero-thumb" aria-hidden="true">
+            <img class="is-active" src="assets/parallax-ar.webp" alt="" />
+            <img src="assets/polaroid-hall.webp" alt="" />
+            <img class="is-mark" src="assets/dipz-mark.svg" alt="" />
+            <img src="assets/momen.webp" alt="" />
+          </div>
           <p class="edition small-copy">Portfolio 2026 — Selected Works<br />and Design Studies.</p>
 
-          <nav class="index small-copy" aria-label="Portfolio index">
+          <nav class="index small-copy" aria-label="Portfolio index" hidden><!-- 히어로 목록 숨김: hidden을 지우면 다시 보임 -->
             <a class="index-row index-row--section" href="#about"><span>01</span><span>About</span></a>
             <a class="index-row index-row--section" href="#works"><span>02</span><span>Works (4)</span></a>
+            <a class="index-row index-row--project" href="parallax.html"><span>Parallax</span><span>Service Design</span></a>
+            <a class="index-row index-row--project" href="polaroid.html"><span>Feel Your Next Photo</span><span>Visual Design</span></a>
             <a class="index-row index-row--project" href="dipz.html"><span>DipZ</span><span>Service Design</span></a>
             <a class="index-row index-row--project" href="momen.html"><span>Momen</span><span>Service Design</span></a>
-            <a class="index-row index-row--project" href="parallax.html"><span>Parallax</span><span>Service Design</span></a>
-            <a class="index-row index-row--project" href="#project-polaroid"><span>Polaroid Brand Campaign</span><span>Visual Design</span></a>
             <a class="index-row index-row--section index-row--last" href="#contact"><span>03</span><span>Contact</span></a>
           </nav>
 
-          <h1 class="display-title hero-title">LIA'S ARCHIVE</h1>
+          <h1 class="display-title hero-title">DESIGNER<br />LIA KIM’S<br />ARCHIVE</h1>
         </header>
 
         <section id="about" aria-labelledby="about-heading">
           <h2 id="about-heading" class="display-title about-title">ABOUT</h2>
 
-          
+          <div class="about-copy">
+            <p class="ko">기준으로 방향을 만드는 디자이너 김리아입니다.<br />작업의 목표를 명확히 세우고 한 방향으로 발전시킵니다.</p>
+            <p lang="en">Lia Kim, a designer who builds direction from clear standards —<br />setting each goal precisely and developing it one consistent way.</p>
+          </div>
 
-          <div class="about-left">
-
-            <p class="about-intro">
-            기준으로 방향을 만드는 디자이너 김리아입니다. 저는 작업의 목표를 명확히 세우고 한 방향으로 발전시키는 디자인을 하고자 합니다.
-          </p>
-
-            <dl class="about-facts small-copy">
+          <dl class="about-facts small-copy">
             <div><dt>Affiliation</dt><dd>계원예술대학교 디지털미디어디자인</dd></div>
             <div><dt>Discipline</dt><dd>UI/UX Design</dd></div>
             <div><dt>Skills</dt><dd>Figma / After Effects / Premiere Pro / Claude Code</dd></div>
           </dl>
-          </div>
 
-          <div class="profile-placeholder" role="img" aria-label="Profile image placeholder">
-            <span>Profile Img</span>
-          </div>
-
-          
-
-          
+          <img class="profile-photo" src="assets/profile.webp" alt="김리아 프로필 사진" />
         </section>
 
+      </div>
+    </div>
+
+    <section class="showcase" aria-label="대표 작업 미리보기" hidden><!-- 큰 카드 잠시 숨김: hidden을 지우면 다시 보임 -->
+      <div class="showcase__stage">
+        <a class="showcase__frame" href="parallax.html" aria-label="PARALLAX 상세 보기">
+          <span class="showcase__slides">
+            <span class="showcase__slide is-active" data-href="parallax.html" data-name="PARALLAX"><img src="assets/parallax-ar.webp" alt="PARALLAX project thumbnail" /></span>
+            <span class="showcase__slide" data-href="polaroid.html" data-name="FEEL YOUR NEXT PHOTO"><img src="assets/polaroid-hall.webp" alt="FEEL YOUR NEXT PHOTO project thumbnail" /></span>
+            <span class="showcase__slide showcase__slide--mark" data-href="dipz.html" data-name="DIPZ"><img src="assets/dipz-mark.svg" alt="DIPZ project thumbnail" /></span>
+            <span class="showcase__slide" data-href="momen.html" data-name="MOMEN"><img src="assets/momen.webp" alt="MOMEN project thumbnail" /></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <div class="viewport">
+      <div class="site">
         <section id="works" aria-labelledby="works-heading">
           <h2 id="works-heading" class="display-title works-title">WORKS</h2>
 
@@ -75,22 +91,22 @@
           </div>
 
           <div class="works-grid">
-            <a class="wcard2 slot-a" id="project-dipz" data-cat="service" href="dipz.html" aria-label="DIPZ, 2026">
+            <a class="wcard2 slot-a" id="project-parallax" data-cat="service" href="parallax.html" aria-label="PARALLAX, 2026">
+              <span class="wthumb wthumb--parallax"><img src="assets/parallax-ar.webp" alt="Parallax service design project" /></span>
+              <span class="wmeta small-copy"><strong>PARALLAX</strong><span class="wmeta__desc ko">경찰 작전 인계 서비스</span><span class="wmeta__en" lang="en">Police Operation Handover Service</span><span class="wmeta__tags"><span>Service Design</span><span>Team Project</span></span></span>
+            </a>
+            <a class="wcard2 slot-b" id="project-polaroid" data-cat="visual" href="polaroid.html" aria-label="FEEL YOUR NEXT PHOTO">
+              <span class="wthumb wthumb--polaroid"><img src="assets/polaroid-hall.webp" alt="Polaroid brand campaign project" /></span>
+              <span class="wmeta small-copy"><strong>FEEL YOUR NEXT PHOTO</strong><span class="wmeta__desc ko">폴라로이드 브랜드 캠페인</span><span class="wmeta__en" lang="en">Polaroid Brand Campaign</span><span class="wmeta__tags"><span>Visual Design</span><span>Individual Project</span></span></span>
+            </a>
+            <a class="wcard2 slot-c" id="project-dipz" data-cat="service" href="dipz.html" aria-label="DIPZ, 2026">
               <span class="wthumb wthumb--mark"><img src="assets/dipz-mark.svg" alt="DipZ project mark" /></span>
-              <span class="wmeta small-copy"><strong>DIPZ</strong><span class="wmeta__tags"><span>Service Design</span><span>Team Project</span></span></span>
+              <span class="wmeta small-copy"><strong>DIPZ</strong><span class="wmeta__desc ko">AI 다이닝 예약 서비스</span><span class="wmeta__en" lang="en">AI Dining Reservation Service</span><span class="wmeta__tags"><span>Service Design</span><span>Team Project</span></span></span>
             </a>
-            <a class="wcard2 slot-c" id="project-parallax" data-cat="service" href="parallax.html" aria-label="PARALLAX, 2026">
-              <span class="wthumb "><img src="assets/parallax-thumb.webp" alt="Parallax service design project" /></span>
-              <span class="wmeta small-copy"><strong>PARALLAX</strong><span class="wmeta__tags"><span>Service Design</span><span>Team Project</span></span></span>
-            </a>
-            <a class="wcard2 slot-b" id="project-momen" data-cat="service" href="momen.html" aria-label="MOMEN, 2026">
+            <a class="wcard2 slot-d" id="project-momen" data-cat="service" href="momen.html" aria-label="MOMEN, 2026">
               <span class="wthumb wthumb--momen"><img src="assets/momen.webp" alt="Momen service design project" /></span>
-              <span class="wmeta small-copy"><strong>MOMEN</strong><span class="wmeta__tags"><span>Service Design</span><span>Individual Project</span></span></span>
+              <span class="wmeta small-copy"><strong>MOMEN</strong><span class="wmeta__desc ko">항공사 기내 경험 서비스</span><span class="wmeta__en" lang="en">Airline In-flight Experience Service</span><span class="wmeta__tags"><span>Service Design</span><span>Individual Project</span></span></span>
             </a>
-            <div class="wcard2 slot-d" id="project-polaroid" data-cat="visual">
-              <span class="wthumb wthumb--polaroid"><img src="assets/polaroid.webp" alt="Polaroid brand campaign project" /></span>
-              <span class="wmeta small-copy"><strong>POLAROID BRAND CAMPAIGN</strong><span class="wmeta__tags"><span>Visual Design</span><span>Individual Project</span></span></span>
-            </div>
           </div>
           </div>
         </section>
@@ -107,10 +123,11 @@
           <p class="copyright small-copy">©2026 LIA KIM</p>
         </section>
       </div>
+    </div>
     </main>
 
     <a class="to-top-fixed" href="#top" aria-label="맨 위로">TOP <svg class="ico" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 11V1M1.5 5.5 6 1l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261201-preview"></script>
   </body>
 </html>
