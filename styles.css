@@ -862,3 +862,4 @@ body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(
 .hero-preview img.is-mark { inset: 30%; width: 40%; height: 40%; object-fit: contain; }
 .hero-preview img.is-active { visibility: visible; }
 .has-preview #about { margin-top: 320px; } /* 프리뷰 → ABOUT 간격을 About → WORKS 간격(약 480px)과 같게 */
+.works-grid .wcard2 .wthumb.wthumb--dipz img { scale: 1; translate: none !important; object-position: 58% 42%; } /* DipZ 목업: 호버해도 두 휴대폰이 잘리지 않게(확대·패럴랙스 끔) */

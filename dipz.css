@@ -173,3 +173,8 @@ img { display: block; max-width: 100%; }
   src: url("assets/fonts/mona-sans-semiexpanded-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 .display-title, .hero__title, .bar, .bar a { font-family: "Mona Sans SE", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+/* DipZ 상세 히어로: 목업 사진을 화면 가득 */
+.hero.hero--dipz { background: #0b0b0e; }
+.hero--dipz .hero__photo { object-position: 56% 50%; }
+@media (max-width: 700px) { .hero--dipz .hero__photo { object-position: 42% 50%; } } /* 좁은 화면은 앱 아이콘이 있는 휴대폰 중심 */
