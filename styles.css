@@ -880,3 +880,9 @@ body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(
 
 /* 선 끝을 영문 소개 글 오른쪽 끝에 맞춤 */
 @media (min-width: 701px) { .about-facts { width: calc(425.7px / var(--site-scale, 1)); } }
+
+/* 섹션 사이 눈에 보이는 간격 통일: About → Works 간격에 맞춰 프리뷰 → About, Works → Contact를 줄임 */
+@media (min-width: 701px) {
+  .has-preview #about { margin-top: calc(320px - 96px / var(--site-scale, 1)); }
+  #works { padding-bottom: calc(316px - 96px / var(--site-scale, 1)); }
+}

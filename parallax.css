@@ -156,3 +156,8 @@
 .pl-pains .pl-media__cap { padding-top: 140px; line-height: 1.35; }
 .pl-pains h3 { margin: 0; font-size: 20px; font-weight: 500; }
 @media (max-width: 700px) { .pl-pains { grid-template-columns: minmax(0, 1fr); } .pl-pains .pl-media__cap { padding-top: 90px; } .pl-pains h3 { font-size: 16px; } }
+
+/* Project 행: 팀 안에서 맡은 작업 목록 */
+.desc__meta > div.pl-role { align-items: start; padding-block: 14px; line-height: 1.6; }
+.pl-role ul { margin-top: 4px; color: rgba(255, 255, 255, 0.6); }
+@media (max-width: 700px) { .pl .desc__meta > div { min-height: 48px; } }

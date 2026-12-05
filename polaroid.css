@@ -1,0 +1,29 @@
+/* 폴라로이드 상세 — parallax.css의 쇼잉 구성을 그대로 쓰고 여기서는 다른 부분만 */
+.pl-head .display-title { white-space: normal; }
+.pola-45 .pl-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.pl-fig { margin: 0; overflow: hidden; border-radius: 8px; }
+.pl-fig img { display: block; }
+.pl-logo--light > svg { width: 48%; height: auto; fill: #0d0d0d;  }
+.pola-black { position: relative; overflow: hidden; background: #000; min-height: clamp(260px, 24vw, 420px); }
+.pola-black canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pola-color { position: relative; overflow: hidden; border-radius: 8px; min-height: clamp(320px, 28vw, 480px); }
+.pola-color img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pola-type__big { font-size: clamp(48px, 7vw, 132px); line-height: 1.05; letter-spacing: -0.03em; word-break: keep-all; }
+.pola-type { font-family: "Wanted Sans Variable", "Wanted Sans", sans-serif; border-radius: 8px; min-height: clamp(320px, 28vw, 480px); }
+@media (max-width: 700px) {
+  .pl .desc__meta > div { min-height: 48px; }
+}
+.pola .pl-sec:not(.pl-credits) .pl-sec__txt { max-width: 420px; } /* 본문 3줄 */
+.pola-wide img { display: block; width: 100%; height: auto; aspect-ratio: 2998 / 1720; object-fit: cover; object-position: 50% 48%; }
+.pola .pl-sec__txt p + p { margin-top: 1.2em; }
+/* 디자인 시스템 카드는 모두 같은 세로 길이 */
+.pola .pola-ds .pl-logo, .pola .pola-ds .pola-color, .pola .pola-ds .pola-type, .pola .pola-ds .pola-wide { box-sizing: border-box; width: 100%; height: auto; min-height: 0; aspect-ratio: 1 / 1; }
+.pola .pola-ds .pola-wide img { height: 100%; aspect-ratio: auto; }
+.pola-color img { object-position: 50% 48%; }
+/* 서체 카드 위계는 PARALLAX와 동일: 큰 글자 · 중간 문장 · 작은 서체명 */
+.pola .pola-ds .pola-type { padding: 40px; gap: 16px; align-content: space-between; }
+.pola-type .pola-type__big, .pola-type .pl-type__line, .pola-type .pl-type__name { margin: 0; }
+.pola-type .pl-type__line { font-size: clamp(18px, 2.2vw, 40px); line-height: 1.35; }
+.pola .pola-ds .pola-type { grid-template-rows: auto auto 1fr; align-content: stretch; }
+.pola-type .pl-type__line { margin-top: clamp(16px, 4vw, 64px); }
+.pola-type .pl-type__name { align-self: end; }

@@ -1,0 +1,45 @@
+/* 메인 페이지 모바일(700px 이하): 축소 캔버스 대신 한 단 세로 배치. 데스크톱에는 영향 없음 */
+@media (max-width: 700px) {
+  html body .viewport { height: auto; overflow: visible; }
+  html body .site { position: static; width: 100%; height: auto; transform: none; }
+  html body .small-copy { font-size: 15px; }
+
+  /* 히어로: 소개 문장은 위, 썸네일과 제목은 아래 */
+  html body #top { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; height: 100svh; min-height: 560px; padding: 0 16px 80px; }
+  html body .edition { top: 72px; left: 16px; }
+  html body .hero-thumb { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  html body .hero-title { position: static; font-size: clamp(40px, 13vw, 64px); }
+
+  /* About: 제목 → 사진 → 소개 → 표 */
+  html body #about { display: flex; flex-direction: column; align-items: stretch; gap: 32px; height: auto; margin: 0; padding: 96px 16px 0; }
+  html body .display-title.about-title,
+  html body .display-title.works-title,
+  html body #contact .display-title.contact-title { position: static; margin: 0; font-size: 48px; }
+  html body .profile-photo { position: static; order: 1; width: 62%; height: auto; }
+  html body .about-copy { position: static; order: 2; gap: 20px; font-size: 15px; white-space: normal; word-break: keep-all; }
+  html body .about-copy p { text-wrap: balance; }
+  html body .about-copy br { display: none; }
+  html body .about-facts { position: static; order: 3; width: 100%; }
+  html body .about-facts > div { grid-template-columns: 96px minmax(0, 1fr); column-gap: 12px; height: auto; min-height: 44px; padding: 8px 0; }
+  html body .about-facts dd { white-space: normal; word-break: keep-all; line-height: 1.5; }
+
+  /* Works: 필터 아래 카드 한 줄에 하나 */
+  html body #works { padding: 120px 16px 0; }
+  html body #works .works-body { margin-top: 32px; width: 100%; }
+  html body #works .works-filter { position: static; width: 100%; margin: 0 0 40px; }
+  html body #works .works-filter button { width: 100%; height: 44px; }
+  html body #works .works-grid { display: flex; flex-direction: column; width: 100%; margin: 0; gap: 48px; }
+  html body #works .works-grid .wcard2 { flex: none; width: 100%; margin: 0; }
+  html body #works .works-grid .wcard2 .wthumb.wthumb { height: auto; aspect-ratio: 4 / 3; }
+  html body .wmeta { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 12px; }
+  html body .wmeta strong { font-size: 18px; }
+  html body .wmeta .wmeta__desc, html body .wmeta .wmeta__en { margin-top: 0; }
+  html body .wmeta .wmeta__en::before { content: none; }
+  html body .wmeta__tags { display: none; }
+
+  /* Contact */
+  html body #contact { height: auto; padding: 120px 16px 88px; }
+  html body #contact .contact-list { position: static; width: 100%; margin-top: 32px; }
+  html body #contact .contact-list > a { height: 48px; }
+  html body #contact .copyright { position: static; margin: 32px 0 0; }
+}

@@ -1,6 +1,13 @@
 const DESIGN_WIDTH = 1920;
+/* 700px 이하는 1920 캔버스를 축소하지 않고 mobile.css의 세로 배치를 씀 */
+const MOBILE = window.matchMedia('(max-width: 700px)');
 
 function fitCanvas() {
+  if (MOBILE.matches) {
+    document.documentElement.style.setProperty('--site-scale', '1');
+    document.querySelectorAll('.viewport').forEach((viewport) => { viewport.style.height = ''; });
+    return;
+  }
   const scale = Math.min(window.innerWidth / DESIGN_WIDTH, 1);
   document.documentElement.style.setProperty('--site-scale', String(scale));
   document.querySelectorAll('.viewport').forEach((viewport) => {
@@ -56,6 +63,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     const scale = Math.min(window.innerWidth / DESIGN_WIDTH, 1);
     const y = Math.max(0, window.scrollY);
     const drift = `0 ${(Math.min(y / scale, 1300) * 0.28).toFixed(1)}px`;
+    if (MOBILE.matches) { heroTitle.style.translate = ''; heroTitle.style.opacity = ''; return; }
     heroTitle.style.translate = drift;
     heroNotes.forEach((el) => { el.style.translate = drift; }); // 썸네일 사각형도 같이 움직여 제목 윗선 유지
     heroTitle.style.opacity = String(Math.max(0, 1 - y / (vh * 1.15)));
@@ -301,7 +309,7 @@ window.addEventListener('load', () => {
 /* ---------- 히어로 썸네일 사각형 → 풀스크린 프리뷰 → About ---------- */
 (() => {
   const thumb = document.querySelector('.hero-thumb');
-  if (!thumb || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!thumb || MOBILE.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const root = document.documentElement;
   const site = thumb.closest('.site');
   const toTop = document.querySelector('.to-top-fixed');

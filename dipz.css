@@ -178,3 +178,6 @@ img { display: block; max-width: 100%; }
 .hero.hero--dipz { background: #0b0b0e; }
 .hero--dipz .hero__photo { object-position: 56% 50%; }
 @media (max-width: 700px) { .hero--dipz .hero__photo { object-position: 42% 50%; } } /* 좁은 화면은 앱 아이콘이 있는 휴대폰 중심 */
+
+/* 좁은 화면: 정보 표 줄이 붙어 보이지 않게 */
+@media (max-width: 700px) { .desc__meta > div { min-height: 44px; line-height: 1.5; } }
