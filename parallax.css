@@ -5,3 +5,154 @@
 .bar a { color: #fff; }
 .to-top { background: rgba(40, 54, 80, 0.88); color: #fff; }
 .to-top:hover { background: #fff; color: #0f0f0f; }
+
+/* ===== 쇼잉 (구성은 DFY 참고, 여백·글자·서체는 이 사이트 기준) ===== */
+@font-face { font-family: "Panchang"; src: url("assets/fonts/Panchang-Variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+.pl-head { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 118px var(--gutter) 64px; }
+.pl-block { display: grid; gap: var(--gap); padding-inline: var(--gutter); }
+.pl-fig img { width: 100%; height: auto; }
+.pl-two, .pl-three { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.pl-three { grid-template-columns: repeat(3, 1fr); }
+.pl-fig--pad { background: #e9ecf2; padding: 96px var(--gutter); }
+.pl-fig--narrow img { width: min(100%, 880px); margin-inline: auto; }
+.pl .desc { padding-block: 96px; }
+.pl-link { display: inline-flex; align-items: center; gap: 8px; }
+.pl-link:hover { color: var(--muted); }
+.pl-sec { padding-block: var(--space) 64px; align-items: start; }
+.pl-sec h2 { grid-column: 1 / 3; margin: 0; font-family: var(--font-ko); line-height: 1.72; }
+.pl-sec__txt { grid-column: 3 / 5; max-width: 560px; font-size: var(--fs-small); line-height: 1.72; text-wrap: balance; }
+.pl .go-wrap { padding-top: var(--space); }
+
+.pl-logo { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.pl-logo > svg { width: 32%; fill: #0D1826; }
+.pl-logo--light { background: #F4F8FC; }
+.pl-logo--blue { background: #1647FA; color: #fff; }
+.pl-logo > svg.pl-lockup { width: 72%; height: auto; fill: #fff; }
+
+.pl-color { display: grid; gap: 0; }
+.pl-key { display: flex; justify-content: space-between; align-items: flex-end; min-height: 320px; padding: 24px; background: linear-gradient(180deg, #1949FA, #EFF3FF); font-size: var(--fs-small); color: #0D1826; }
+.pl-ramp { display: grid; grid-template-columns: repeat(10, 1fr); margin: 0; padding: 0; list-style: none; }
+.pl-ramp li { height: 200px; display: flex; align-items: flex-end; padding: 12px; font-size: 13px; }
+
+.pl-type { background: #fff; color: #0D1826; padding: 48px; display: grid; gap: 48px; align-content: space-between; }
+.pl-type--en { font-family: "Panchang", sans-serif; }
+.pl-type--ko { font-family: var(--font-ko); }
+.pl-type__big { font-size: clamp(80px, 12vw, 220px); line-height: 1; }
+.pl-type__line { font-size: clamp(18px, 2.2vw, 40px); line-height: 1.35; }
+.pl-type__name { font-size: var(--fs-small); border-top: 1px solid #C4D2E0; padding-top: 16px; }
+
+.pl-icons { display: grid; grid-template-columns: repeat(14, 1fr); row-gap: 32px; margin: 0; padding: 64px 32px; background: #F4F8FC; list-style: none; }
+.pl-icons li { display: grid; place-items: center; }
+.pl-icons svg { width: 40px; height: 40px; fill: #0D1826; }
+
+@media (max-width: 1000px) {
+  .pl-sec h2, .pl-sec__txt { grid-column: 1 / 5; }
+  .pl-sec__txt { margin-top: 16px; }
+  .pl-icons { grid-template-columns: repeat(7, 1fr); }
+  .pl-ramp { grid-template-columns: repeat(5, 1fr); }
+  .pl-ramp li { height: 96px; }
+}
+@media (max-width: 700px) {
+  .pl-two, .pl-three { grid-template-columns: 1fr; }
+  .pl-head { padding-top: 88px; }
+  .pl-fig--pad { padding-block: 32px; }
+  .pl-key { min-height: 200px; }
+  .pl-icons { grid-template-columns: repeat(5, 1fr); }
+  .pl-icons svg { width: 28px; height: 28px; }
+}
+/* 좁은 화면 넘침 방지 */
+.pl-block > *, .pl-two > *, .pl-three > *, .pl-color > * { min-width: 0; }
+.pl-block, .pl-two, .pl-three, .pl-color { grid-template-columns: minmax(0, 1fr); }
+.pl-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pl-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pl-ramp li { min-width: 0; }
+@media (max-width: 700px) { .pl-two, .pl-three { grid-template-columns: minmax(0, 1fr); } .pl-ramp li { padding: 8px; font-size: 11px; } }
+
+/* 제목 좌측 정렬 */
+.pl-head { justify-items: start; text-align: left; }
+
+.pl-fig video { display: block; width: 100%; height: auto; }
+.pl-values { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 700px) { .pl-values { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 카드 곡률 조금 */
+.pl-fig, .pl-logo, .pl-color, .pl-type, .pl-icons { border-radius: calc(8px); overflow: hidden; }
+
+/* 디자인 시스템 벤토: 모든 줄의 세로 크기 통일 */
+@media (min-width: 701px) {
+  .pl-ds { --pl-h: clamp(440px, 36vw, 640px); }
+  .pl-ds > * { height: var(--pl-h); }
+  .pl-ds .pl-logo { aspect-ratio: auto; height: 100%; }
+  .pl-ds .pl-color { grid-template-rows: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .pl-ds .pl-key { min-height: 0; }
+  .pl-ds .pl-ramp li { height: auto; }
+  .pl-ds .pl-type { gap: 16px; padding: 40px; min-height: 0; }
+  .pl-ds .pl-type__big { font-size: clamp(72px, 10vw, 180px); }
+  .pl-ds .pl-icons { align-content: center; row-gap: 56px; padding-block: 32px; }
+  .pl-ds .pl-three { grid-template-rows: minmax(0, 1fr); }
+  .pl-ds .pl-three .pl-fig, .pl-ds .pl-three img { height: 100%; min-height: 0; }
+  .pl-ds .pl-three img { object-fit: cover; }
+}
+
+/* 기획 배경 세 가지 문제 · 네 매체 프리뷰 */
+.pl-cols, .pl-media { display: grid; gap: var(--gap); margin: 0; padding: 0; list-style: none; font-family: var(--font-ko); font-size: var(--fs-small); line-height: 1.72; word-break: keep-all; }
+.pl-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pl-cols li { background: var(--surface); border-radius: 8px; padding: 24px; display: grid; gap: 64px; align-content: space-between; }
+.pl-cols h3, .pl-media h3 { margin: 0; font-size: inherit; font-weight: 500; }
+.pl-cols p, .pl-media p { margin: 0; color: rgba(255, 255, 255, 0.62); }
+.pl-media { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pl-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-bottom: 16px; }
+@media (max-width: 700px) { .pl-cols { grid-template-columns: minmax(0, 1fr); } .pl-cols li { gap: 24px; } .pl-media { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 네 매체 프리뷰: 사이트의 3D 장면 */
+.pl-media img { aspect-ratio: 3 / 4; object-position: 50% 40%; }
+.pl-media span { display: block; color: rgba(255, 255, 255, 0.6); margin-bottom: 4px; }
+.pl-media img { display: block; height: auto; }
+
+/* 본문 최대 4줄 — 칸 폭을 넓히고 줄 길이를 고르게 */
+.pl-sec:not(.pl-credits) .pl-sec__txt { max-width: 520px; }
+.pl-credits .pl-sec__txt { max-width: none; }
+.pl-sec__txt p, .pl-cols p, .pl-media p { text-wrap: balance; word-break: keep-all; }
+
+/* UI 킷 — 한 카드. 높이는 pl-uikit.js 가 폭에 맞춰 정한다 */
+.pl-ds > .pl-uikit { height: auto; }
+.pl-uikit > div { position: relative; overflow: hidden; background: #E9EEF5; border-radius: 8px; }
+.pl-uikit__board { position: absolute; left: 50%; top: 50%; transform-origin: 50% 50%; }
+
+/* 출처 */
+.pl-credits { color: rgba(255, 255, 255, 0.62); }
+.pl-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* 두 칸 목업 — 높이를 맞춘다 */
+.pl-two .pl-fig img[src*="mock-"] { aspect-ratio: 1600 / 930; object-fit: cover; height: auto; }
+
+/* AR 글래스 두 장 — 큰 벤토 */
+.pl-glass .pl-fig img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+
+/* 네 가지 매체 — 이미지 아래에 딤드를 깔고 카드 안에 이름을 올린다 */
+.pl-media:not(.pl-cards) li { position: relative; overflow: hidden; border-radius: 8px; }
+.pl-media:not(.pl-cards) img { margin-bottom: 0; border-radius: 0; width: 100%; }
+.pl-media__cap { position: absolute; inset: auto 0 0 0; padding: 96px 20px 20px; color: #fff; background: linear-gradient(to top, rgba(6, 10, 22, 0.92), rgba(6, 10, 22, 0.7) 50%, rgba(6, 10, 22, 0)); }
+.pl-media .pl-media__cap span { color: rgba(255, 255, 255, 0.6); }
+@media (max-width: 700px) { .pl-media__cap { padding: 64px 12px 12px; } }
+/* 설명 · 정보 바로 아래 버튼 */
+.pl .desc { padding-bottom: 0; }
+.pl > .desc + .go-wrap { padding-top: 64px; padding-bottom: 0; }
+.pl > section.desc.grid { padding-bottom: 0; margin-bottom: 0; min-height: 0; }
+.pl-media__cap { line-height: 1.35; }
+.pl-media .pl-media__cap span { margin-bottom: 4px; }
+.pl-media .pl-media__cap h3 { font-size: 20px; }
+@media (max-width: 700px) { .pl-media .pl-media__cap h3 { font-size: 16px; } }
+/* 딤드 경계가 보이지 않게 길고 완만한 곡선으로 */
+.pl-media__cap { padding-top: 200px; background: linear-gradient(to top,
+  rgba(6,10,22,.9) 0%, rgba(6,10,22,.86) 10%, rgba(6,10,22,.76) 22%, rgba(6,10,22,.62) 34%,
+  rgba(6,10,22,.46) 46%, rgba(6,10,22,.31) 58%, rgba(6,10,22,.18) 70%, rgba(6,10,22,.09) 80%,
+  rgba(6,10,22,.03) 90%, rgba(6,10,22,0) 100%); }
+@media (max-width: 700px) { .pl-media__cap { padding-top: 110px; } }
+
+/* 기획 배경 — 이미지 위에 제목만 */
+.pl-pains { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; font-family: var(--font-ko); word-break: keep-all; }
+.pl-pains li { position: relative; overflow: hidden; border-radius: 8px; }
+.pl-pains img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.pl-pains .pl-media__cap { padding-top: 140px; line-height: 1.35; }
+.pl-pains h3 { margin: 0; font-size: 20px; font-weight: 500; }
+@media (max-width: 700px) { .pl-pains { grid-template-columns: minmax(0, 1fr); } .pl-pains .pl-media__cap { padding-top: 90px; } .pl-pains h3 { font-size: 16px; } }

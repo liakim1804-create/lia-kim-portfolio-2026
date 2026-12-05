@@ -863,3 +863,20 @@ body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(
 .hero-preview img.is-active { visibility: visible; }
 .has-preview #about { margin-top: 320px; } /* 프리뷰 → ABOUT 간격을 About → WORKS 간격(약 480px)과 같게 */
 .works-grid .wcard2 .wthumb.wthumb--dipz img { scale: 1; translate: none !important; object-position: 58% 42%; } /* DipZ 목업: 호버해도 두 휴대폰이 잘리지 않게(확대·패럴랙스 끔) */
+
+/* Skills: 툴 이름 대신 역량으로 두 줄 표기 */
+.about-facts > div.about-facts__skills { height: auto; align-items: baseline; padding: calc(6px / var(--site-scale, 1)) 0; }
+.about-facts__skills dd { line-height: 1.6; }
+
+/* Skills 세로 나열 */
+.about-facts__skills dd { display: grid; justify-items: start; }
+
+/* 마지막(Skills) 아래 선 제거 */
+.about-facts > div.about-facts__skills { border-bottom: 0; }
+.fx .about-facts > div.about-facts__skills::after { content: none; }
+
+/* 라벨-내용 가로 간격 넓힘: 라벨 칸 224px */
+@media (min-width: 701px) { .about-facts > div { grid-template-columns: 224px 1fr; } }
+
+/* 선 끝을 영문 소개 글 오른쪽 끝에 맞춤 */
+@media (min-width: 701px) { .about-facts { width: calc(425.7px / var(--site-scale, 1)); } }
