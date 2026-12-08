@@ -5,16 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>POLAROID — Lia Kim Portfolio 2026</title>
     <meta name="description" content="POLAROID — 즉석사진의 본질을 지키며 소리와 움직임, 온도까지 담는 미래의 사진을 제안하는 브랜드 캠페인. Visual Design, 2026." />
-    <link rel="stylesheet" href="dipz.css?v=20261205-m1" />
+    <link rel="stylesheet" href="dipz.css?v=20261208-theme6" />
     <link rel="stylesheet" href="momen.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
-    <link rel="stylesheet" href="parallax.css?v=20261203-case43" />
+    <link rel="stylesheet" href="parallax.css?v=20261208-theme6" />
     <link rel="stylesheet" href="polaroid.css?v=19" />
+    <script>
+      /* 저장해 둔 화면 모드(라이트/다크)를 첫 화면이 그려지기 전에 적용. 기본은 다크 */
+      (function () { try { if (localStorage.getItem('lia:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (x) {} })();
+    </script>
   </head>
   <body>
     <!-- BAR -->
     <header class="bar" id="top">
       <a class="bar__l small-copy" href="index.html">LIA KIM</a>
+      <button type="button" class="theme-toggle" aria-label="라이트 모드로 전환"><span></span></button><!-- 라이트/다크 전환: 글자색과 같은 점(다크에선 흰 점, 라이트에선 검은 점) -->
     </header>
 
     <main class="pl pola">
@@ -71,7 +76,7 @@
 
     <a class="to-top small-copy" href="#top" aria-label="맨 위로">TOP <svg class="ico" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 11V1M1.5 5.5 6 1l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-    <script src="dipz.js"></script>
+    <script src="dipz.js?v=20261208-theme6"></script>
     <script src="pola-slogan-path.js?v=1" defer></script>
     <script src="pola-slogan.js?v=1" defer></script>
   </body>

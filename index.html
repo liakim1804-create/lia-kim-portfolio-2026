@@ -4,8 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Lia Kim — Portfolio 2026</title>
-    <link rel="stylesheet" href="styles.css?v=20261205-gap11" />
-    <link rel="stylesheet" href="mobile.css?v=20261205-1" />
+    <link rel="stylesheet" href="styles.css?v=20261208-theme7" />
+    <link rel="stylesheet" href="mobile.css?v=20261208-theme" />
+    <script>
+      /* 저장해 둔 화면 모드(라이트/다크)를 첫 화면이 그려지기 전에 적용. 기본은 다크 */
+      (function () { try { if (localStorage.getItem('lia:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (x) {} })();
+    </script>
   </head>
   <body>
     <header class="bar small-copy">
@@ -15,6 +19,7 @@
         <a href="#about">About</a>
         <a href="#works">Works</a>
         <a href="#contact">Contact</a>
+        <button type="button" class="theme-toggle" aria-label="라이트 모드로 전환"><span></span></button><!-- 라이트/다크 전환: 글자색과 같은 점(다크에선 흰 점, 라이트에선 검은 점) -->
       </nav>
     </header>
     <main aria-label="Lia Kim Portfolio">
@@ -51,13 +56,12 @@
 
           <div class="about-copy">
             <p class="ko">기준으로 방향을 만드는 디자이너 김리아입니다. <br />작업의 목표를 명확히 세우고 한 방향으로 발전시킵니다.</p>
-            <p lang="en">Lia Kim, a designer who builds direction from clear standards — <br />setting each goal precisely and developing it one consistent way.</p>
           </div>
 
           <dl class="about-facts small-copy">
             <div><dt>Affiliation</dt><dd>계원예술대학교 디지털미디어디자인</dd></div>
             <div><dt>Discipline</dt><dd>UI/UX Design</dd></div>
-            <div class="about-facts__skills"><dt>Skills</dt><dd><span>Vibe Coding</span><span>UI Design</span><span>Prototyping</span><span>Motion Graphics</span><span>Video Editing</span></dd></div>
+            <div class="about-facts__skills"><dt>Skills</dt><dd><span>Vibe Coding</span><span>UI Design</span><span>Motion Graphics</span><span>Video Editing</span></dd></div>
           </dl>
 
           <img class="profile-photo" src="assets/profile.webp" alt="김리아 프로필 사진" />
@@ -129,6 +133,6 @@
 
     <a class="to-top-fixed" href="#top" aria-label="맨 위로">TOP <svg class="ico" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 11V1M1.5 5.5 6 1l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-    <script src="script.js?v=20261205-mobile"></script>
+    <script src="script.js?v=20261208-theme7"></script>
   </body>
 </html>

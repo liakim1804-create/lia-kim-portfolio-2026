@@ -5,20 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PARALLAX — Lia Kim Portfolio 2026</title>
     <meta name="description" content="PARALLAX — 현장의 기록을 다음 대응으로 이어 주는 경찰 작전 인계 서비스. Service Design, 2026." />
-    <link rel="stylesheet" href="dipz.css?v=20261205-m1" />
+    <link rel="stylesheet" href="dipz.css?v=20261208-theme6" />
     <link rel="stylesheet" href="momen.css" />
-    <link rel="stylesheet" href="parallax.css?v=20261203-case43" />
+    <link rel="stylesheet" href="parallax.css?v=20261208-theme6" />
+    <script>
+      /* 저장해 둔 화면 모드(라이트/다크)를 첫 화면이 그려지기 전에 적용. 기본은 다크 */
+      (function () { try { if (localStorage.getItem('lia:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (x) {} })();
+    </script>
   </head>
   <body>
     <!-- BAR -->
     <header class="bar" id="top">
       <a class="bar__l small-copy" href="index.html">LIA KIM</a>
+      <button type="button" class="theme-toggle" aria-label="라이트 모드로 전환"><span></span></button><!-- 라이트/다크 전환: 글자색과 같은 점(다크에선 흰 점, 라이트에선 검은 점) -->
     </header>
 
     <main class="pl">
       <header class="pl-head">
         <h1 id="parallax-title" class="display-title">PARALLAX</h1>
-        <p class="small-copy ko">사건의 시선을 연결해, 하나의 흐름으로</p>
+        <p class="small-copy ko">사건의 시선을 하나의 흐름으로 잇는, 경찰 작전 인계 서비스</p>
       </header>
 
       <div class="pl-block">
@@ -109,7 +114,7 @@
 
     <a class="to-top small-copy" href="#top" aria-label="맨 위로">TOP <svg class="ico" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 11V1M1.5 5.5 6 1l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-    <script src="dipz.js"></script>
+    <script src="dipz.js?v=20261208-theme6"></script>
     <script src="assets/parallax-case/uikit/kit.js"></script>
     <script src="pl-uikit.js?v=4"></script>
   </body>

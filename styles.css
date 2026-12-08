@@ -886,3 +886,41 @@ body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(
   .has-preview #about { margin-top: calc(320px - 96px / var(--site-scale, 1)); }
   #works { padding-bottom: calc(316px - 96px / var(--site-scale, 1)); }
 }
+
+/* ABOUT: 영문 소개를 뺀 만큼 표를 국문 바로 아래(48px)로 올림 */
+@media (min-width: 701px) { .about-facts { top: calc(424px + 100px / var(--site-scale, 1)); } }
+/* 표가 올라가 ABOUT의 맨 아래가 사진이 됨: 아래 섹션 간격을 그대로 두도록 높이를 줄임 */
+@media (min-width: 701px) { #about { height: calc(1124px - 90px / var(--site-scale, 1)); } }
+/* 표 아랫선 = 사진 아랫선 (사진: top 424px+6, 280x373.33). 좁은 화면은 글과 겹치지 않게 위 배치 유지 */
+@media (min-width: 1250px) { .about-facts { top: calc(803.33px + 6px / var(--site-scale, 1)); transform: translateY(-100%); } }
+
+/* ---------- 라이트 모드: <html data-theme="light"> 일 때만. 다크의 흰색 위계를 같은 불투명도의 검정으로 뒤집음 ---------- */
+/* 전환 버튼: 메뉴바 오른쪽 끝의 점 하나(글자색과 같음: 다크에선 흰 점, 라이트에선 검은 점). 글자 줄 가운데에 맞춤 */
+.theme-toggle { appearance: none; display: grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; margin: -5px -8px -5px 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.theme-toggle span { display: block; width: 12px; height: 12px; border-radius: 999px; background: currentColor; transition: opacity 0.3s, scale 0.3s; }
+.theme-toggle:hover span { opacity: 0.5; }
+@media (max-width: 700px) { .bar__nav { gap: 24px; } } /* 좁은 화면: 아이콘 버튼 자리만큼 메뉴 간격을 줄임 */
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #f4f4f4;
+  --foreground: #0f0f0f;
+  --muted: rgba(15, 15, 15, 0.5);
+  --rule: rgba(15, 15, 15, 0.5);
+}
+html[data-theme="light"] .works-filter button:hover, html[data-theme="light"] .works-filter button.is-active,
+html[data-theme="light"] .wmeta strong, html[data-theme="light"] .about-copy .ko { color: var(--foreground); }
+html[data-theme="light"] .wmeta .wmeta__desc, html[data-theme="light"] .about-copy [lang="en"] { color: rgba(15, 15, 15, 0.62); }
+html[data-theme="light"] .wmeta .wmeta__en { color: rgba(15, 15, 15, 0.45); }
+html[data-theme="light"] .wmeta .wmeta__en::before { background: rgba(15, 15, 15, 0.32); }
+html[data-theme="light"] .wmeta__tags span { background: rgba(15, 15, 15, 0.08); color: rgba(15, 15, 15, 0.7); }
+html[data-theme="light"] .about-facts dt { color: rgba(15, 15, 15, 0.5); }
+html[data-theme="light"] .about-facts > div, html[data-theme="light"] #contact .contact-list > a { border-bottom-color: rgba(15, 15, 15, 0.24); }
+html[data-theme="light"].fx .about-facts > div, html[data-theme="light"].fx #contact .contact-list > a { border-bottom-color: transparent; } /* 등장 효과가 켜지면 선은 ::after가 그림 */
+html[data-theme="light"].fx .about-facts > div::after, html[data-theme="light"].fx #contact .contact-list > a::after { background: rgba(15, 15, 15, 0.24); }
+html[data-theme="light"] .wthumb, html[data-theme="light"] .hero-thumb, html[data-theme="light"] .hero-preview,
+html[data-theme="light"] .showcase__frame, html[data-theme="light"] .showcase__slide, html[data-theme="light"] .project-image--dipz { background: #e4e4e4; }
+html[data-theme="light"] .bar.is-peek { background: var(--background); }
+html[data-theme="light"] .to-top-fixed { background: rgba(15, 15, 15, 0.82); color: #fff; } /* 사진 위에서도 보이게 어두운 알약 */
+html[data-theme="light"] .to-top-fixed:hover { background: #0f0f0f; color: #fff; }
+html[data-theme="light"] .view-cursor span { background: #0f0f0f; color: #fff; }
+html[data-theme="light"] .contact-action img { filter: invert(1); } /* 흰색 화살표 아이콘 */

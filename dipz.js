@@ -54,3 +54,23 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   window.addEventListener('scroll', update, { passive: true });
   update();
 })();
+
+/* 라이트/다크 전환: 메뉴바 오른쪽 아이콘 버튼을 누르면 바뀌고, 고른 모드는 메인 페이지와 함께 유지 */
+(() => {
+  const root = document.documentElement, button = document.querySelector('.theme-toggle');
+  if (!button) return;
+  const label = () => {
+    const light = root.dataset.theme === 'light';
+    button.title = light ? 'Dark mode' : 'Light mode';
+    button.setAttribute('aria-label', light ? '다크 모드로 전환' : '라이트 모드로 전환');
+  };
+  const flip = () => {
+    if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
+    try { localStorage.setItem('lia:theme', root.dataset.theme === 'light' ? 'light' : 'dark'); } catch (x) {}
+    label();
+  };
+  button.addEventListener('click', () => {
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(flip); else flip();
+  });
+  label();
+})();

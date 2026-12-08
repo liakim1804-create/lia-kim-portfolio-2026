@@ -283,8 +283,8 @@ window.addEventListener('load', () => {
   window.addEventListener('scroll', hoverCheck, { passive: true });
   root.addEventListener('mouseleave', () => cursor.classList.remove('on'));
 
-  /* 3) 자석 효과: 메뉴와 TOP 버튼이 마우스 쪽으로 살짝 끌려옴 */
-  document.querySelectorAll('.bar a, .to-top-fixed').forEach((el) => {
+  /* 3) 자석 효과: TOP 버튼이 마우스 쪽으로 살짝 끌려옴 (상단 메뉴는 제자리 고정) */
+  document.querySelectorAll('.to-top-fixed').forEach((el) => {
     el.classList.add('magnet');
     el.addEventListener('mousemove', (e) => {
       const r = el.getBoundingClientRect();
@@ -350,4 +350,25 @@ window.addEventListener('load', () => {
   fitCanvas();
   update();
   requestAnimationFrame(() => requestAnimationFrame(() => preview.classList.add('in')));
+})();
+
+/* 라이트/다크 전환: 메뉴바 오른쪽 아이콘 버튼을 누르면 바뀌고, 고른 모드는 다음 방문에도 유지 */
+(() => {
+  const root = document.documentElement, button = document.querySelector('.theme-toggle');
+  if (!button) return;
+  const label = () => {
+    const light = root.dataset.theme === 'light';
+    button.title = light ? 'Dark mode' : 'Light mode';
+    button.setAttribute('aria-label', light ? '다크 모드로 전환' : '라이트 모드로 전환');
+  };
+  const flip = () => {
+    if (root.dataset.theme === 'light') delete root.dataset.theme; else root.dataset.theme = 'light';
+    try { localStorage.setItem('lia:theme', root.dataset.theme === 'light' ? 'light' : 'dark'); } catch (x) {}
+    label();
+  };
+  button.addEventListener('click', () => {
+    // 화면 전체가 부드럽게 겹쳐 바뀜 (지원하지 않는 브라우저는 바로 전환)
+    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(flip); else flip();
+  });
+  label();
 })();

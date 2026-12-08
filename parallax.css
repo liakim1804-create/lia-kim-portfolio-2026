@@ -161,3 +161,13 @@
 .desc__meta > div.pl-role { align-items: start; padding-block: 14px; line-height: 1.6; }
 .pl-role ul { margin-top: 4px; color: rgba(255, 255, 255, 0.6); }
 @media (max-width: 700px) { .pl .desc__meta > div { min-height: 48px; } }
+/* Visit Website 버튼: 위아래 여백 확대 */
+.pl > .desc + .go-wrap { padding-top: 128px; padding-bottom: 64px; }
+@media (max-width: 700px) { .pl > .desc + .go-wrap { padding-top: 80px; padding-bottom: 32px; } }
+
+/* ---------- 라이트 모드 (기본 색은 dipz.css). 사진 위 글자와 디자인 시스템 카드의 색은 그대로 둠 ---------- */
+html[data-theme="light"] .bar a { color: var(--foreground); }
+html[data-theme="light"] .pl-credits { color: rgba(15, 15, 15, 0.62); }
+html[data-theme="light"] .pl-role ul { color: rgba(15, 15, 15, 0.6); }
+/* 아주 밝은 카드는 밝은 바탕에 묻히므로 흰색으로 올려 경계가 보이게 */
+html[data-theme="light"] .pl-logo--light, html[data-theme="light"] .pl-icons { background: #fff; }

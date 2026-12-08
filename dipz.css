@@ -181,3 +181,23 @@ img { display: block; max-width: 100%; }
 
 /* 좁은 화면: 정보 표 줄이 붙어 보이지 않게 */
 @media (max-width: 700px) { .desc__meta > div { min-height: 44px; line-height: 1.5; } }
+
+/* ---------- 라이트 모드: <html data-theme="light"> 일 때만 (메인과 같은 색). 전환 버튼이 있는 페이지에서만 켜짐 ---------- */
+/* 전환 버튼: 메뉴바 오른쪽 끝의 점 하나 (메인과 같은 자리·모양) */
+.bar:has(.theme-toggle) { right: 0; justify-content: space-between; }
+.theme-toggle { appearance: none; display: grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; margin: -5px -8px -5px 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; pointer-events: auto; }
+.theme-toggle span { display: block; width: 12px; height: 12px; border-radius: 999px; background: currentColor; transition: opacity 0.3s var(--ease), scale 0.3s var(--ease); }
+.theme-toggle:hover span { opacity: 0.5; }
+.bar.is-hidden .theme-toggle { pointer-events: none; }
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #f4f4f4;
+  --foreground: #0f0f0f;
+  --muted: rgba(15, 15, 15, 0.5);
+  --surface: #e4e4e4;
+}
+html[data-theme="light"] .desc__meta > div, html[data-theme="light"] .go { border-color: rgba(15, 15, 15, 0.5); }
+html[data-theme="light"] .go:hover { border-color: var(--foreground); }
+html[data-theme="light"] .desc__en p { color: rgba(15, 15, 15, 0.62); }
+html[data-theme="light"] .to-top { background: rgba(15, 15, 15, 0.82); color: #fff; } /* 사진 위에서도 보이게 어두운 알약 */
+html[data-theme="light"] .to-top:hover { background: #0f0f0f; color: #fff; }
