@@ -201,3 +201,9 @@ html[data-theme="light"] .go:hover { border-color: var(--foreground); }
 html[data-theme="light"] .desc__en p { color: rgba(15, 15, 15, 0.62); }
 html[data-theme="light"] .to-top { background: rgba(15, 15, 15, 0.82); color: #fff; } /* 사진 위에서도 보이게 어두운 알약 */
 html[data-theme="light"] .to-top:hover { background: #0f0f0f; color: #fff; }
+
+/* 모드 전환: 점 버튼에서 새 화면이 원형으로 퍼져나감 (기본 겹침 전환은 끔) */
+html.theme-wave::view-transition-old(root),
+html.theme-wave::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-wave::view-transition-old(root) { z-index: 0; }
+html.theme-wave::view-transition-new(root) { z-index: 1; }

@@ -70,7 +70,20 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     label();
   };
   button.addEventListener('click', () => {
-    if (document.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(flip); else flip();
+    // 점 버튼 자리에서 새 화면이 원형으로 퍼져나감 (지원하지 않는 브라우저는 바로 전환)
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { flip(); return; }
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2, y = box.top + box.height / 2;
+    const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    root.classList.add('theme-wave');
+    const transition = document.startViewTransition(flip);
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`] },
+        { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
+    transition.finished.finally(() => root.classList.remove('theme-wave'));
   });
   label();
 })();

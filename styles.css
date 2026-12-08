@@ -924,3 +924,9 @@ html[data-theme="light"] .to-top-fixed { background: rgba(15, 15, 15, 0.82); col
 html[data-theme="light"] .to-top-fixed:hover { background: #0f0f0f; color: #fff; }
 html[data-theme="light"] .view-cursor span { background: #0f0f0f; color: #fff; }
 html[data-theme="light"] .contact-action img { filter: invert(1); } /* 흰색 화살표 아이콘 */
+
+/* 모드 전환: 점 버튼에서 새 화면이 원형으로 퍼져나감 (기본 겹침 전환은 끔) */
+html.theme-wave::view-transition-old(root),
+html.theme-wave::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.theme-wave::view-transition-old(root) { z-index: 0; }
+html.theme-wave::view-transition-new(root) { z-index: 1; }
