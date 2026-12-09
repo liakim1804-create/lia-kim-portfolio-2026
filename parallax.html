@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PARALLAX — Lia Kim Portfolio 2026</title>
     <meta name="description" content="PARALLAX — 현장의 기록을 다음 대응으로 이어 주는 경찰 작전 인계 서비스. Service Design, 2026." />
-    <link rel="stylesheet" href="dipz.css?v=20261208-theme8" />
+    <link rel="stylesheet" href="dipz.css?v=20261209-nav1" />
     <link rel="stylesheet" href="momen.css" />
-    <link rel="stylesheet" href="parallax.css?v=20261208-theme6" />
+    <link rel="stylesheet" href="parallax.css?v=20261209-nav1" />
     <script>
       /* 저장해 둔 화면 모드(라이트/다크)를 첫 화면이 그려지기 전에 적용. 기본은 다크 */
       (function () { try { if (localStorage.getItem('lia:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (x) {} })();
@@ -17,7 +17,13 @@
     <!-- BAR -->
     <header class="bar" id="top">
       <a class="bar__l small-copy" href="index.html">LIA KIM</a>
-      <button type="button" class="theme-toggle" aria-label="라이트 모드로 전환"><span></span></button><!-- 라이트/다크 전환: 글자색과 같은 점(다크에선 흰 점, 라이트에선 검은 점) -->
+      <span class="bar__role small-copy">UI/UX DESIGNER</span>
+      <nav class="bar__nav small-copy" aria-label="Main"><!-- 메인 페이지와 같은 메뉴: 누르면 메인의 해당 구역으로 이동 -->
+        <a href="index.html#about">About</a>
+        <a href="index.html#works">Works</a>
+        <a href="index.html#contact">Contact</a>
+        <button type="button" class="theme-toggle" aria-label="라이트 모드로 전환"><span></span></button><!-- 라이트/다크 전환: 글자색과 같은 점(다크에선 흰 점, 라이트에선 검은 점) -->
+      </nav>
     </header>
 
     <main class="pl">
