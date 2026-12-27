@@ -1,7 +1,7 @@
 /* PARALLAX UI 킷 — 프로젝트 원본 부품(kit.js)을 그림자 DOM으로 불러와 한 카드에 모아 놓는다 */
 (() => {
-  const root = document.querySelector('.pl-uikit');
-  if (!root) return;
+  const roots = document.querySelectorAll('.pl-uikit');
+  if (!roots.length) return;
   const BASE = 'assets/parallax-case/uikit/';
   const d = window.PLX_KIT;
   const AI = 0.62;
@@ -25,7 +25,7 @@
   const top = Math.max(bottomOf(m), bottomOf(r)), full = right(m) + 96 + right(r);
   const scenes = { all: [...move(m, 0, (top - bottomOf(m)) / 2), ...move(r, right(m) + 96, (top - bottomOf(r)) / 2), ...move(c, (full - right(c)) / 2, top + 80)] };
 
-  root.querySelectorAll('[data-scene]').forEach((card) => {
+  roots.forEach((root) => root.querySelectorAll('[data-scene]').forEach((card) => {
     const items = scenes[card.dataset.scene];
     const W = Math.max(...items.map((i) => i.x + w(i.n)));
     const H = Math.max(...items.map((i) => i.y + h(i.n)));
@@ -38,16 +38,20 @@
       const p = d[n], k = n === 63 ? AI : 1;
       const host = document.createElement('div');
       Object.assign(host.style, { position: 'absolute', left: x + 'px', top: y + 'px', width: p.w + 'px', height: p.h + 'px', zIndex: z || '', transform: k === 1 ? '' : `scale(${k})`, transformOrigin: '0 0' });
-      const html = p.html.split('src="assets/').join(`src="${BASE}assets/`).split('url(assets/').join(`url(${BASE}assets/`);
+      let html0 = p.html;
+      if (card.dataset.vw) html0 = html0.replace(/(-?\d*\.?\d+)(vw|vh)\b/g, (m, n, u) => (+n * (u === 'vw' ? +card.dataset.vw : +card.dataset.vh) / 100) + 'px');
+      const html = html0.split('src="assets/').join(`src="${BASE}assets/`).split('url(assets/').join(`url(${BASE}assets/`);
       host.attachShadow({ mode: 'open' }).innerHTML = '<style>:host{color-scheme:light;display:block;color:#16171D;line-height:normal;letter-spacing:normal;text-align:left;-webkit-font-smoothing:antialiased}button{color:inherit}</style>' + html;
       board.append(host);
     });
     card.append(board);
     new ResizeObserver(() => {
-      const pad = Math.min(64, card.clientWidth * 0.05);
-      const s = (card.clientWidth - pad * 2) / W;
+      const cw = +card.dataset.w || card.clientWidth;
+      if (!cw) return;
+      const pad = card.dataset.pad ? +card.dataset.pad : Math.min(64, cw * 0.05);
+      const s = (cw - pad * 2) / W;
       card.style.height = H * s + pad * 2 + 'px';
       board.style.transform = `translate(-50%, -50%) scale(${s})`;
     }).observe(card);
-  });
+  }));
 })();

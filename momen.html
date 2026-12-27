@@ -5,8 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MOMEN — Lia Kim Portfolio 2026</title>
     <meta name="description" content="MOMEN — 좌석에 앉는 순간부터 여행지에 도착한 이후까지, 비행기 안과 밖의 시간을 하나의 여정으로 잇는 항공사 IFE 서비스. Service Design, 2026." />
-    <link rel="stylesheet" href="dipz.css?v=20261209-nav1" />
+    <link rel="stylesheet" href="dipz.css?v=20261226-light" />
     <link rel="stylesheet" href="momen.css" />
+    <script>
+      /* 저장해 둔 화면 모드(라이트/다크)를 첫 화면이 그려지기 전에 적용. 기본은 라이트 */
+      (function () { try { if (localStorage.getItem('lia:theme') !== 'dark') document.documentElement.dataset.theme = 'light'; } catch (x) { document.documentElement.dataset.theme = 'light'; } })();
+    </script>
   </head>
   <body>
     <!-- BAR -->
@@ -17,6 +21,7 @@
         <a href="index.html#about">About</a>
         <a href="index.html#works">Works</a>
         <a href="index.html#contact">Contact</a>
+        <button type="button" class="theme-toggle" aria-label="다크 모드로 전환"><span></span></button>
       </nav>
     </header>
 
@@ -59,6 +64,6 @@
 
     <a class="to-top small-copy" href="#top" aria-label="맨 위로">TOP <svg class="ico" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 11V1M1.5 5.5 6 1l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-    <script src="dipz.js"></script>
+    <script src="dipz.js?v=20261226-theme"></script>
   </body>
 </html>

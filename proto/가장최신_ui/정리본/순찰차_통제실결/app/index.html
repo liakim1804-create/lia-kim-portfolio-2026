@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Display01 · 경찰 차량 디스플레이</title>
+  <link rel="icon" href="data:,">  
+  <link rel="stylesheet" href="./styles.css?v=1102c2">
+  <link rel="stylesheet" href="./lane-motion.css">
+  <script src="./app.js" defer></script>
+  
+  <script>if(/[?&](probe|images)(=|&|$)/.test(location.search))addEventListener("DOMContentLoaded",()=>document.head.appendChild(Object.assign(document.createElement("script"),{src:"./probe.js"})));</script>
+  <link rel="stylesheet" href="./panel-dock.css">
+  <script src="./panel-dock.js" defer></script>
+  <link rel="stylesheet" href="./map-motion.css">
+  <script src="./map-motion.js" defer></script>
+  <link rel="stylesheet" href="./app-toggle.css">
+  <script src="./app-toggle.js?v=k1031c" defer></script>
+  <link rel="stylesheet" href="./left-expand.css">
+  <link rel="stylesheet" href="./field-scroll.css">
+  <script src="./field-scroll.js?v=k1024" defer></script>
+  <link rel="stylesheet" href="./field-detail.css">
+  <script src="./field-detail.js?v=k1024" defer></script>
+  <link rel="stylesheet" href="./field-sos.css">  
+  <script src="./field-sos.js" defer></script>
+  <link rel="stylesheet" href="./msg-chat.css">
+  <script src="./msg-chat.js?v=k1031c" defer></script>
+  <link rel="stylesheet" href="./opmap-embed.css">
+  <script src="./opmap-embed.js?v=k1031v" defer></script>
+  <link rel="stylesheet" href="./theme-dark.css">
+  <script src="./theme-toggle.js" defer></script>
+  <link rel="stylesheet" href="./incident-sheet.css">
+  <script src="./incident-sheet.js" defer></script>
+  <link rel="stylesheet" href="./parallax-ai.css">
+  <link rel="stylesheet" href="./parallax-ai-center.css">  
+  <link rel="stylesheet" href="./ai-sheet-chat.css">  
+  <script src="./ai-goo.js?v=k1031" defer></script>  
+  <script src="./parallax-ai.js?v=k1031c" defer></script>
+  <link rel="stylesheet" href="./ai-ripple.css">  
+  <script>if(/[?&]ripple=0/.test(location.search))document.documentElement.setAttribute("data-ai-still","");</script>
+  <link rel="stylesheet" href="./ar-highlight.css">
+  <script src="./ar-highlight.js?v=k1031t" defer></script>
+  <link rel="stylesheet" href="./ar-tidy.css">  
+  <link rel="stylesheet" href="./ai-solid.css">  
+  <script>if(/[?&]artidy=0/.test(location.search))document.documentElement.setAttribute("data-ar-tidy-off","");if(/[?&]aisolid=0/.test(location.search))document.documentElement.setAttribute("data-ai-solid-off","");</script>
+  <link rel="stylesheet" href="./people-photo.css">  
+  <script src="./people-photo.js" defer></script>
+  <link rel="stylesheet" href="./intro.css">
+  <script src="./intro.js"></script>
+  
+  <script src="./유리/차량_유리.js"></script>
+  <script src="./공통결/공통결.js?v=77f8a556"></script>  
+  
+  <script src="./통제실결/아이콘.js?v=1011a"></script>
+  <script src="./일관성/아이콘_더.js?v=1031a"></script>  
+  <script src="./통제실결/통제실결.js?v=1031t"></script>
+  <script src="./msg-fold.js?v=f1030"></script>
+  <script src="./일관성/일관성.js?v=1031a"></script>    
+</head>
+<body>
+  
+  <div class="viewport">
+   <div class="stage" id="stage">
+    
+    <div class="stage__backing" aria-hidden="true"></div>
+    <main class="display" id="display" data-node-id="166:1576" aria-label="차량 디스플레이">
+      <div class="display__bg" aria-hidden="true"><img src="./assets/bg-display.webp" alt="" loading="lazy"></div>  
+      
+      <div class="left-backdrop" aria-hidden="true"></div>
+
+      
+      <p class="code-label" data-node-id="166:1674">Code- Q.01</p>
+      <p class="route-status" data-node-id="166:1692">계원예대 디자인관으로 이동중..</p>  
+
+      
+      <div class="road" aria-hidden="true"><div class="road__plane"></div></div>
+      <img class="beam beam--88" src="./assets/beam-88.svg" alt="" data-node-id="166:1577">
+      <img class="beam beam--87" src="./assets/beam-87.svg" alt="" data-node-id="166:1579">
+      
+      <div class="lane-fx" aria-hidden="true"><div class="lane-fx__flow"></div><div class="lane-fx__floor"></div><div class="lane-fx__sweep"></div></div>
+
+      <div class="speed" data-node-id="166:1580">
+        <p class="speed__value">50</p>
+        <p class="speed__unit">km/h</p>
+      </div>
+
+      
+      <span class="car-shadow" style="inset:17.35% 83.71% 73.93% 13.65%" data-node-id="166:1676"><img style="inset:-15.94% -19.67%" src="./assets/shadow-0.svg" alt=""></span>
+      <img class="car" style="left:513px;top:229.75px;width:123.643px;height:114.483px" src="./assets/car-gray.webp" alt="주변 차량" data-node-id="166:1677">
+      <span class="car-shadow" style="inset:9.88% 91.84% 83.6% 6.18%" data-node-id="166:1679"><img style="inset:-21.31% -26.3%" src="./assets/shadow-1.svg" alt=""></span>
+      <img class="car" style="left:229px;top:127.17px;width:92.503px;height:85.649px" src="./assets/car-gray.webp" alt="주변 차량" data-node-id="166:1680">
+      <span class="car-shadow" style="inset:24.92% 93.24% 66.36% 4.11%" data-node-id="166:1682"><img style="inset:-15.94% -19.67%" src="./assets/shadow-2.svg" alt=""></span>
+      <img class="car" style="left:147px;top:338.74px;width:123.643px;height:114.484px" src="./assets/car-gray.webp" alt="주변 차량" data-node-id="166:1683">
+      <span class="car-shadow" style="inset:23.87% 87.71% 66.36% 9.17%" data-node-id="166:1685"><img style="inset:-14.23% -16.67%" src="./assets/shadow-3.svg" alt=""></span>
+      <img class="car car--police" src="./assets/car-police.webp" alt="내 차량" data-node-id="166:1686">
+
+      <div class="limit" data-node-id="166:1687" aria-label="제한속도 50"><span>50</span></div>
+
+      
+      <div class="status" data-node-id="166:1584">
+        <div class="status__battery" data-node-id="166:1585">
+          <span class="signal"><img src="./assets/signal.svg" alt="신호"></span>
+          <span class="status__pct">90%</span>
+          <img class="battery" src="./assets/battery.svg" alt="배터리">
+        </div>
+        <div class="status__icons" data-node-id="166:1594">
+          <div class="status__row">
+            <img class="i54" src="./assets/headlight2.svg" alt="전조등">
+            <span class="i54 i54--center"><img class="i48" src="./assets/headlight3.svg" alt="하이빔"></span>
+          </div>
+          <div class="status__row">
+            <span class="i54 headlight1">
+              <span class="headlight1__grid">
+                <img src="./assets/headlight1.svg" alt="오토 라이트">
+                <b>A</b>
+              </span>
+            </span>
+            <img class="i54" src="./assets/seatbelt.svg" alt="안전벨트">
+          </div>
+          <img class="wiper" src="./assets/wiper.svg" alt="와이퍼">
+        </div>
+      </div>
+
+      <button class="parallax" type="button" data-node-id="166:1689">
+        <span>PARALLAX AI</span>
+        <img src="./assets/arrow-right-40.svg" alt="">
+      </button>
+
+      
+      <section class="nav" data-node-id="166:1602" aria-label="내비게이션">
+        <div class="nav__map" aria-hidden="true"><img src="./assets/nav-map.webp" alt=""></div>
+        <div class="nav__col">
+          <div class="nav__turn glass-dark" data-node-id="166:1605">
+            <span class="turn-icon"><span class="turn-icon__inner"><img src="./assets/direction-left.svg" alt="좌회전"></span></span>
+            <span class="turn-text">
+              <b>200m</b>
+              <span>남쪽 진입로</span>
+            </span>
+          </div>
+          <div class="nav__eta glass-dark" data-node-id="166:1616">
+            <span>도착 예정 시간</span>
+            <span>23시 01분</span>
+          </div>
+        </div>
+        <img class="route-line" src="./assets/route-line.svg" alt="" data-node-id="166:1626">
+        <span class="nav-arrow" data-node-id="166:1627"><span class="nav-arrow__icon"><span class="nav-arrow__vec"><img src="./assets/navigation.svg" alt="현재 위치"></span></span></span>
+        <p class="nav__alert" data-node-id="166:1628">확인 안 된 구역 <strong>4곳.</strong><span class="red"> </span>계원예대 학생 실종. </p>  
+      </section>
+
+      
+      <section class="op" data-node-id="166:1630" aria-labelledby="op-title">
+        <header class="op__head">
+          <h2 id="op-title">작전지도</h2>
+          
+          <button class="close" type="button" aria-label="닫기"><img src="./assets/close-a.svg" alt=""></button>
+        </header>
+        <div class="op__body">
+          <div class="op__city" aria-hidden="true">
+            <img src="./assets/city-278.webp" alt="">
+            <img src="./assets/city-279.webp" alt="">
+          </div>
+          <div class="chips" role="tablist" aria-label="구역 필터" data-node-id="166:1635">
+            <button class="chip is-active" role="tab" aria-selected="true">전체</button>
+            <button class="chip" role="tab" aria-selected="false">확인한 구역</button>
+            <button class="chip" role="tab" aria-selected="false">확인 안 된 구역</button>
+            <button class="chip" role="tab" aria-selected="false">통제구역</button>
+            <button class="chip" role="tab" aria-selected="false">지원구역</button>
+          </div>
+          <article class="incident" data-node-id="166:1646">
+            <img class="incident__handle" src="./assets/handle.svg" alt="">
+            <div class="incident__content">
+              <div class="incident__info">
+                <div class="incident__title">
+                  <img class="incident__warn" src="./assets/warning.svg" alt="경고">
+                  <h3>계원예대 <span class="red">학생 실종</span></h3>
+                  <p class="incident__addr">디자인관 5층 · 계원대학로 66</p>
+                </div>
+                <ol class="incident__tasks">
+                  <li class="done">1. 선착팀 인계 요청 3건 확인</li>
+                  <li>2. 남쪽 진입로에서 경비원 만나기</li>
+                </ol>
+              </div>
+              <button class="incident__btn" type="button">위험요소 확인</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      
+      <section class="panel panel--msg" data-node-id="166:1714" aria-labelledby="msg-title">
+        <header class="panel__head panel__head--blur">
+          <div class="panel__row"><h2 id="msg-title">상황실 메세지</h2><button class="close" type="button" aria-label="닫기"><img src="./assets/close-a.svg" alt=""></button></div>
+        </header>
+        <div class="panel__body">
+          <div class="msgs msgs--in" data-node-id="166:1742">
+            <div class="msg msg--in">
+              <p class="msg__meta"><span>상황실</span><span>22:55</span></p>
+              <p class="bubble bubble--in faded">정문 차단기가 닫혀 있습니다. 남쪽 진입로로 들어가세요</p>
+            </div>
+            <div class="msg msg--in">
+              <p class="msg__meta"><span>상황실</span><span>22:55</span></p>
+              <p class="bubble bubble--in">경비원이 1층에서 기다립니다. 옥상 테라스는 드론으로 확인 중</p>
+            </div>
+          </div>
+          <div class="msgs msgs--out" data-node-id="166:1720">
+            <div class="msg msg--out">
+              <p class="msg__meta"><span>나</span><span>22:56</span></p>
+              <p class="bubble bubble--out">남쪽 진입로 확인. 가벽 안쪽부터 보겠습니다.</p>
+            </div>
+            <div class="msg msg--out">
+              <p class="msg__meta"><span>나</span><span>22:56</span></p>
+              <p class="bubble bubble--out blurred">도착하면 보고</p>
+            </div>
+          </div>
+          <div class="composer" data-node-id="166:1733">
+            <button class="mic" type="button" aria-label="음성 입력"><img src="./assets/microphone.svg" alt=""></button>
+            <label class="composer__field">
+              <input type="text" placeholder="메세지 입력" aria-label="메세지 입력">
+              <button class="send" type="button" aria-label="보내기"><span><img src="./assets/send-up.svg" alt=""></span></button>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="panel panel--field" data-node-id="176:2571" aria-labelledby="field-title">
+        <header class="panel__head">
+          <div class="panel__row"><h2 id="field-title">현장인력</h2><button class="close" type="button" aria-label="닫기"><img src="./assets/close-b.svg" alt=""></button></div>
+        </header>
+        <div class="panel__body">
+          <div class="cards">
+            <div class="cards__row">
+              <div class="card">
+                <div class="card__top"><p class="card__state grad-blue">사고 처리 중</p><p class="card__who">손재성 경위 , 박태윤 순경</p></div>
+                <dl class="card__rows">
+                  <div><dt>위치</dt><dd>계원대학로 교차로</dd></div>
+                  <div><dt>담당임무</dt><dd>사고 처리 · 인계 마침</dd></div>
+                  <div><dt>무선여부</dt><dd>연결가능함</dd></div>
+                </dl>
+              </div>
+              <div class="card">
+                <div class="card__top"><p class="card__state grad-pink">사건 인수 중</p><p class="card__who">김경찰 경감</p></div>
+                <dl class="card__rows">
+                  <div><dt>위치</dt><dd>실종수사팀 · 이동 중</dd></div>
+                  <div><dt>담당임무</dt><dd>지하 실습실 열쇠 확보</dd></div>
+                  <div><dt>무선여부</dt><dd>연결가능함</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="cards__row">
+              <div class="card">
+                <div class="card__top"><p class="card__state grad-blue">상황 진행중</p><p class="card__who">이도윤 경사</p></div>
+                <dl class="card__rows">
+                  <div><dt>위치</dt><dd>디자인관 상공 · 드론</dd></div>
+                  <div><dt>담당임무</dt><dd>옥상 테라스 · 외곽 확인</dd></div>
+                  <div><dt>무선여부</dt><dd>연결가능함</dd></div>
+                </dl>
+              </div>
+              <div class="card">
+                <div class="card__top"><p class="card__state grad-yellow">현장 대기</p><p class="card__who">야간 경비원</p></div>
+                <dl class="card__rows">
+                  <div><dt>위치</dt><dd>디자인관 1층 경비실</dd></div>
+                  <div><dt>담당임무</dt><dd>신고자와 대기</dd></div>
+                  <div><dt>무선여부</dt><dd>무전 없음 · 전화</dd></div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <section class="panel panel--ar" aria-labelledby="ar-title">
+        <header class="panel__head panel__head--blur">
+          <div class="panel__row"><h2 id="ar-title">AR 글래스</h2><button class="close" type="button" aria-label="닫기"><img src="./assets/close-a.svg" alt=""></button></div>
+        </header>
+        
+        <div class="panel__body"><div class="ar" id="ar"></div></div>
+      </section>
+
+      
+      <nav class="dock" data-node-id="166:2145" aria-label="하단 메뉴">
+        <button class="menu-grid" data-node-id="166:2146" type="button" aria-label="전체 메뉴">
+          <i style="inset:65.83% 65.83% 19.17% 19.17%"></i><i style="inset:42.5% 65.83% 42.5% 19.17%"></i><i style="inset:19.17% 65.83% 65.83% 19.17%"></i>
+          <i style="inset:65.83% 42.5% 19.17% 42.5%"></i><i style="inset:42.5%"></i><i style="inset:19.17% 42.5% 65.83% 42.5%"></i>
+          <i style="inset:65.83% 19.17% 19.17% 65.83%"></i><i style="inset:42.5% 19.17% 42.5% 65.83%"></i><i style="inset:19.17% 19.17% 65.83% 65.83%"></i>
+        </button>
+
+        <div class="dock__center" data-node-id="166:2161">
+          <div class="temp">   
+            <button type="button" aria-label="무전 채널 낮추기"><img class="flip" src="./assets/arrow-small-a.svg" alt=""></button>
+            <span>CH 2</span>
+            <button type="button" aria-label="무전 채널 높이기"><img src="./assets/arrow-small-b.svg" alt=""></button>
+          </div>
+          <div class="dock__mid">
+            <div class="climate">   
+              <img src="./assets/dock-lightbar.svg" alt="경광등">
+              <img src="./assets/dock-siren.svg" alt="사이렌">
+              <img src="./assets/dock-megaphone.svg" alt="확성기">
+            </div>
+            <div class="apps">
+              <button class="app" type="button" style="background-image:linear-gradient(133.5deg,#c73220 0%,#a42213 95.641%)" aria-label="지도"><img src="./assets/icon-map.svg" alt=""></button>
+              <button class="app" type="button" style="background-image:linear-gradient(134.81deg,#611cc3 4.6865%,#47308a 100%)" aria-label="화면 복제"><img src="./assets/icon-duplicate.svg" alt=""></button>
+              <button class="app" type="button" style="background-image:linear-gradient(-40.73deg,#0859ce 12.892%,#3186ff 82.515%,#a697ff 97.108%)" aria-label="AI"><img src="./assets/icon-physics.svg" alt=""></button>
+              <button class="app" type="button" style="background-image:linear-gradient(142.46deg,#0caa7a 15.943%,#1b9586 87.156%)" aria-label="메시지"><img class="app__faq" src="./assets/icon-faq.svg" alt=""></button>
+              <button class="app" type="button" style="background-image:linear-gradient(133.5deg,#dbbe23 0%,#ee821b 95.641%)" aria-label="카메라"><img class="app__cam" src="./assets/icon-camera.svg" alt=""></button>
+            </div>
+            <div class="climate">   
+              <img src="./assets/dock-dashcam.svg" alt="블랙박스">
+              <img src="./assets/dock-share-location.svg" alt="위치 공유">
+              <img src="./assets/dock-lock.svg" alt="문 잠금">
+            </div>
+          </div>
+          <div class="temp">
+            <button type="button" aria-label="온도 낮추기"><img class="flip" src="./assets/arrow-small-a.svg" alt=""></button>
+            <span>21.5°</span>
+            <button type="button" aria-label="온도 높이기"><img src="./assets/arrow-small-b.svg" alt=""></button>
+          </div>
+        </div>
+
+        <div class="clock" data-node-id="166:2156">
+          <div class="clock__icons">
+            <img src="./assets/small-icon.svg" alt="">
+            <span class="lte"><span class="lte__grid"><img src="./assets/lte-signal.svg" alt=""><b>LTE</b></span></span>
+          </div>
+          <span class="clock__time">22:55</span>
+        </div>
+      </nav>
+    </main>
+    
+    <img class="stage__mockup" src="./assets/mockup-subtract.webp" alt="" loading="lazy">  
+   </div>
+  </div>
+</body>
+</html>

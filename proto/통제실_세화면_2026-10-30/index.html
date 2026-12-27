@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>통제실 세 화면</title>
+<link rel="icon" href="data:,">  
+
+<link rel="stylesheet" href="무대/무대.css">
+</head>
+<body>
+<div id="bar">
+  <h1>상황실<span>상황판 하나 · 개인 모니터 둘</span></h1>
+  <nav class="seg" aria-label="벽 화면"><button type="button" data-p="4">패널 네 장</button><button type="button" data-p="1">이음선 없는 한 장</button></nav>
+</div>
+
+<div id="stage">
+  <div class="mon" id="wall"><div class="scr"><iframe id="fW" title="상황판" allow="autoplay"></iframe></div><i class="seam v"></i><i class="seam h"></i></div>
+  <div class="mon desk" id="d1"><div class="scr"><iframe id="f1" title="개인 모니터 1 — 손으로 일하는 화면" allow="autoplay"></iframe></div></div>
+  <div class="mon desk" id="d2"><div class="scr"><iframe id="f2" title="개인 모니터 2 — 읽고 쓰는 화면" allow="autoplay"></iframe></div></div>
+  <button class="name" id="nW" data-m="wall" type="button"><svg viewBox="0 0 16 16"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg>상황판<span>모두가 같이 보는 벽</span></button>
+  <button class="name" id="nD1" data-m="d1" type="button"><svg viewBox="0 0 16 16"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg>개인 1<span>사건 고르기 · 지도 · AI</span></button>
+  <button class="name" id="nD2" data-m="d2" type="button"><svg viewBox="0 0 16 16"><path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4"/></svg>개인 2<span>현장 대화 · 사건 기록철</span></button>
+</div>
+<button class="name" id="back" type="button"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg>세 화면으로 돌아가기</button>
+<div id="boot">화면 셋을 차례로 띄우는 중</div>
+
+
+<script src="덧입힘/주변사건.js"></script>
+<script src="덧입힘/대화_폴더블결.js"></script>
+<script src="덧입힘/대화_실시간.js"></script>
+<script src="덧입힘/메뉴_끌어놓기.js"></script>
+<script src="덧입힘/창_다루기.js"></script>
+<script src="덧입힘/신고초안.js?v=1102t5"></script>
+
+<script src="무대/설정.js"></script>
+<script src="무대/부드럽게.js"></script>
+<script src="무대/화면.js"></script>
+<script src="무대/무대.js"></script>
+</body>
+</html>

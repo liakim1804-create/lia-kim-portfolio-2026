@@ -214,3 +214,11 @@ html.theme-wave::view-transition-new(root) { z-index: 1; }
 .bar__role { position: absolute; left: calc(50% + min(0.625%, 12px)); white-space: nowrap; }
 .bar .small-copy, .bar a { font-size: 15px; font-weight: 400; line-height: 1.24; }
 @media (max-width: 700px) { .bar__nav { gap: 24px; } .bar__role { display: none; } }
+
+/* 라이트 모드의 사진 히어로(DipZ·MOMEN): 어두운 사진 위라 글자는 흰색 유지. 메뉴바는 맨 위에서만 흰색, 스크롤 후엔 라이트 배경에 맞춰 검정 */
+html[data-theme="light"] body:has(.hero--photo) .hero__text,
+html[data-theme="light"] body:has(.hero--photo) .hero__text .small-copy,
+html[data-theme="light"] body:has(.hero--photo) .hero__title { color: #fff; }
+html[data-theme="light"] body:has(.hero--photo) .bar:not(.is-peek):not(.is-hidden),
+html[data-theme="light"] body:has(.hero--photo) .bar:not(.is-peek):not(.is-hidden) a { color: #fff; }
+html[data-theme="light"] body:has(.hero--photo) .bar:not(.is-peek):not(.is-hidden) a:hover { color: rgba(255, 255, 255, 0.6); }

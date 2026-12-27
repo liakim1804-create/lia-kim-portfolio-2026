@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="polaroid.css?v=19" />
     <script>
       /* 저장해 둔 화면 모드(라이트/다크)를 첫 화면이 그려지기 전에 적용. 기본은 다크 */
-      (function () { try { if (localStorage.getItem('lia:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (x) {} })();
+      (function () { try { if (localStorage.getItem('lia:theme') !== 'dark') document.documentElement.dataset.theme = 'light'; } catch (x) { document.documentElement.dataset.theme = 'light'; } })();
     </script>
   </head>
   <body>

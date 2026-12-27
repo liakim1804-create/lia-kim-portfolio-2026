@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="54" height="24" viewBox="0 0 54 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="battery">
+<path id="battery_2" d="M46.4004 0C48.6094 0.000208583 50.4004 1.79099 50.4004 4V20C50.4004 22.209 48.6094 23.9998 46.4004 24H4C1.79086 24 6.44265e-08 22.2091 0 20V4C2.57706e-07 1.79086 1.79086 0 4 0H46.4004Z" fill="#E3EBF3"/>
+<rect id="level" width="32" height="24" rx="4" fill="#F5C36B"/>
+</g>
+</svg>

@@ -440,7 +440,7 @@ dd {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 300; line-height: 1;
   color: #fff; background: rgba(255, 255, 255, 0.16);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  transition: background 0.3s, color 0.3s;
+  transition: background 0.3s, color 0.3s, opacity 0.3s;
 }
 .to-top-fixed:hover { background: #fff; color: #0f0f0f; }
 @media (max-width: 700px) { .to-top-fixed { right: 16px; bottom: 16px; } }
@@ -486,6 +486,7 @@ dd {
 
 /* 흰 배경(Contact) 본문은 한 단계 굵게: 300 → 400 */
 #contact .small-copy { font-weight: 400; }
+#contact .contact-list.small-copy { font-weight: 300; } /* About 정보 표(.about-facts)와 같은 굵기 */
 
 /* ---------- About 단독 페이지 ---------- */
 
@@ -659,7 +660,7 @@ dd {
 #about { position: relative; height: 1140px; }
 .about-title { position: absolute; top: 180px; left: 60px; margin: 0; font-size: 112px; letter-spacing: -0.02em; }
 .about-copy { position: absolute; top: 460px; left: 668px; display: grid; gap: calc(24px / var(--site-scale, 1));
-  font-size: calc(15px / var(--site-scale, 1)); line-height: 1.68; font-weight: 300; white-space: nowrap; }
+  font-size: 18px; line-height: 1.72; font-weight: 400; white-space: nowrap; }
 .about-copy p { margin: 0; }
 .about-copy .ko { font-family: Pretendard, "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.01em; color: #fff; }
 .about-copy [lang="en"] { color: rgba(255, 255, 255, 0.62); }
@@ -668,6 +669,7 @@ dd {
   height: calc(36px / var(--site-scale, 1)); border-bottom: 1px solid rgba(255, 255, 255, 0.24); }
 .about-facts dt { color: rgba(255, 255, 255, 0.5); }
 .about-facts dt, .about-facts dd { margin: 0; white-space: nowrap; }
+.about-facts > div:first-child dd { font: 400 18px/1.72 Pretendard, "Apple SD Gothic Neo", sans-serif; letter-spacing: -0.01em; } /* 국문 소속: 본문(.about-copy)과 동일 위계 */
 .profile-photo { position: absolute; top: 196px; left: 1580px; width: 280px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 
 #contact { position: relative; }
@@ -813,7 +815,6 @@ body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(
 .index-row:hover span:last-child, .contact-list > a:hover > span:last-child, .works-filter button:hover > span:last-child { translate: calc(-8px / var(--site-scale, 1)) 0; }
 .index-row--section:hover span:last-child { translate: calc(16px / var(--site-scale, 1)) 0; }
 
-.chewy .magnet { transition: translate .7s var(--spring), color .3s, background .3s, opacity .3s; }
 .chewy .bar__logo, .chewy .bar__nav a { display: inline-block; }
 .chewy .wthumb { cursor: none; }
 .view-cursor { position: fixed; left: 0; top: 0; z-index: 90; pointer-events: none; }
@@ -876,10 +877,10 @@ body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(
 .fx .about-facts > div.about-facts__skills::after { content: none; }
 
 /* 라벨-내용 가로 간격 넓힘: 라벨 칸 224px */
-@media (min-width: 701px) { .about-facts > div { grid-template-columns: 224px 1fr; } }
+@media (min-width: 701px) { .about-facts > div { grid-template-columns: 306.67px max-content; } } /* 내용은 12단 그리드 7번째 칸에서 시작 (라벨 = 2칸 폭) */
 
-/* 선 끝을 영문 소개 글 오른쪽 끝에 맞춤 */
-@media (min-width: 701px) { .about-facts { width: calc(425.7px / var(--site-scale, 1)); } }
+/* 선 끝을 가장 긴 텍스트(소속)의 끝에 맞춤 */
+@media (min-width: 701px) { .about-facts { width: max-content; } }
 
 /* 섹션 사이 눈에 보이는 간격 통일: About → Works 간격에 맞춰 프리뷰 → About, Works → Contact를 줄임 */
 @media (min-width: 701px) {

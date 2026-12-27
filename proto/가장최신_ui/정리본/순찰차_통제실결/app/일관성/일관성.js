@@ -1,0 +1,1 @@
+(function(){if(/[?&]consist=0/.test(location.search))return;document.documentElement.setAttribute("data-cons","");var me=document.currentScript&&document.currentScript.src||"";var link=document.createElement("link");link.rel="stylesheet";link.href=me.replace(/[^/]*$/,"")+"일관성.css?v=1031a";document.head.appendChild(link)})();

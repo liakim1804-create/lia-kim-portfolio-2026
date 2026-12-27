@@ -282,16 +282,6 @@ window.addEventListener('load', () => {
   window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; hoverCheck(); }, { passive: true });
   window.addEventListener('scroll', hoverCheck, { passive: true });
   root.addEventListener('mouseleave', () => cursor.classList.remove('on'));
-
-  /* 3) 자석 효과: TOP 버튼이 마우스 쪽으로 살짝 끌려옴 (상단 메뉴는 제자리 고정) */
-  document.querySelectorAll('.to-top-fixed').forEach((el) => {
-    el.classList.add('magnet');
-    el.addEventListener('mousemove', (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.translate = `${((e.clientX - r.left - r.width / 2) * 0.35).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * 0.5).toFixed(1)}px`;
-    });
-    el.addEventListener('mouseleave', () => { el.style.translate = '0px 0px'; });
-  });
 })();
 
 /* ---------- 히어로 작은 사각형: 작업 썸네일을 순서대로 바로 전환 ---------- */

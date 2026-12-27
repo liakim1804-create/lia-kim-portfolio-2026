@@ -7,10 +7,12 @@
     <meta name="description" content="PARALLAX — 현장의 기록을 다음 대응으로 이어 주는 경찰 작전 인계 서비스. Service Design, 2026." />
     <link rel="stylesheet" href="dipz.css?v=20261209-nav1" />
     <link rel="stylesheet" href="momen.css" />
-    <link rel="stylesheet" href="parallax.css?v=20261209-nav1" />
+    <link rel="stylesheet" href="parallax.css?v=20261227-proto14" />
+    <script type="importmap">{"imports":{"three":"./fold3d/vendor/build/three.module.min.js","three/addons/":"./fold3d/vendor/examples/jsm/"}}</script>
+    <script>/* 1920 기준 디자인을 화면 폭에 맞춰 균등 확대·축소 (--ps = 화면 폭 / 1920) */(function(){var d=document.documentElement,f=function(){d.style.setProperty("--ps",(d.clientWidth||window.innerWidth)/1920)};f();addEventListener("resize",f);addEventListener("load",f);document.addEventListener("DOMContentLoaded",f);})();</script>
     <script>
       /* 저장해 둔 화면 모드(라이트/다크)를 첫 화면이 그려지기 전에 적용. 기본은 다크 */
-      (function () { try { if (localStorage.getItem('lia:theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (x) {} })();
+      (function () { try { if (localStorage.getItem('lia:theme') !== 'dark') document.documentElement.dataset.theme = 'light'; } catch (x) { document.documentElement.dataset.theme = 'light'; } })();
     </script>
   </head>
   <body>
@@ -26,7 +28,186 @@
       </nav>
     </header>
 
-    <main class="pl">
+    <div class="pl-wrap" style="--h:11869.86px"><main class="pl-stage" aria-label="PARALLAX 상세">        <h1 class="s t-title" style="left:60px;top:166px;width:544px;"id="parallax-title">PARALLAX</h1>
+        <p class="s t-sub" style="left:60px;top:266px;width:544px;">경찰 작전 인계・지원 서비스</p>
+        <div class="s img r" style="left:60px;top:350px;width:1800px;height:1350px;"><img src="assets/parallax-ar.webp" alt="PARALLAX — AR 글래스를 착용한 경찰" width="1800" height="1350"></div>
+        <p class="s t-body" style="left:60px;top:1828px;width:754.67px;">PARALLAX는 경찰 미래비전 2050을 바탕으로, 현장의<br>기록을 다음 대응으로 이어 주는 경찰 작전 인계 서비스입니다.</p>
+        <p class="s t-body" style="left:60px;top:1918px;width:754.67px;">인계 과정에서 현장 정보가 누락되던 기존 방식과 달리, AR 글래스의 기록이 폴더블<br>업무폰과 순찰차, 상황실 화면까지 이어지도록 설계했습니다. 매체가 바뀌어도<br>같은 사건으로 읽히고, 현장 정보가 온전하게 인계되는 경험을 목표로 했습니다.</p>
+        <p class="s t-lbl" style="left:972px;top:1834px;width:440px;">분야</p>
+        <p class="s t-val" style="left:1428px;top:1834px;width:432px;">서비스 디자인</p>
+        <div class="s ln" style="left:972px;top:1872px;width:888px;height:0.67px;"></div>
+        <p class="s t-lbl t-l160" style="left:972px;top:1892.67px;width:440px;">프로젝트</p>
+        <p class="s t-val t-l160" style="left:1428px;top:1892.67px;width:432px;">7인 팀</p>
+        <p class="s t-val t-l160 t-60" style="left:1428px;top:1929.67px;width:432px;">상황실 UI 제작</p>
+        <p class="s t-val t-l160 t-60" style="left:1428px;top:1962.67px;width:432px;">웹 쇼잉 제작</p>
+        <p class="s t-val t-l160 t-60" style="left:1428px;top:1995.67px;width:432px;">기획 장표 제작</p>
+        <p class="s t-val t-l160 t-60" style="left:1428px;top:2028.67px;width:432px;">폴더블 업무폰 UI 제작</p>
+        <div class="s ln" style="left:972px;top:2078px;width:888px;height:0.67px;"></div>
+        <p class="s t-lbl" style="left:972px;top:2098.34px;width:440px;">연도</p>
+        <p class="s t-val" style="left:1428px;top:2098.34px;width:432px;">2026</p>
+        <div class="s ln" style="left:972px;top:2136px;width:888px;height:0.67px;"></div>
+        <p class="s t-lbl" style="left:972px;top:2157.01px;width:440px;">결과물</p>
+        <p class="s t-val" style="left:1428px;top:2157.01px;width:432px;">프로토타입, 브랜드, 웹</p>
+        <div class="s ln" style="left:972px;top:2195px;width:888px;height:0.67px;"></div>
+        <p class="s t-lbl" style="left:972px;top:2215.68px;width:440px;">수상 이력</p>
+        <p class="s t-val" style="left:1428px;top:2215.68px;width:432px;">졸업 작품 학과 최우수작 ・ 달란트 창업 경진대회 달란트상</p>
+        <div class="s ln" style="left:972px;top:2254px;width:888px;height:0.67px;"></div>
+        <div class="s go-row" style="left:0;top:2383.69px;width:1920px;height:53.33px"><a class="go" href="https://parallax.ai.kr/" target="_blank" rel="noopener"><span class="go__t">Visit Website</span><svg class="go__a" viewBox="0 0 12 12" width="12.23" height="12.23" aria-hidden="true"><path d="M11 1.4 1 11.4M11 9.73V1.4H2.67" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <h2 class="s t-h" style="left:60px;top:2733.02px;width:896px;">기획 배경</h2>
+        <p class="s t-body" style="left:972px;top:2733.02px;width:701.33px;">현직 경찰을 인터뷰하고 설문해 보니, 현장 정보는 장비와 사람 사이를 옮겨 가는<br>동안 끊기고 있었습니다. PARALLAX는 현장, 차량, 상황실의 정보를 통합하는<br>경찰 미래비전 2050 위에서 누락 없이 인계하는 방법을 묻는 데서 출발했습니다.</p>
+        <div class="s img r" style="left:60px;top:2906.02px;width:584px;height:438px;"><img src="assets/parallax-case/pain-1.jpg" alt="" width="584" height="438" loading="lazy"></div>
+        <div class="s cap" style="left:60px;top:3094.69px;width:584px;height:249.33px;background:linear-gradient(to bottom,rgba(6,10,22,0) 0%,rgba(6,10,22,.03) 10%,rgba(6,10,22,.09) 20%,rgba(6,10,22,.18) 30%,rgba(6,10,22,.31) 42%,rgba(6,10,22,.46) 54%,rgba(6,10,22,.62) 66%,rgba(6,10,22,.76) 78%,rgba(6,10,22,.86) 90%,rgba(6,10,22,.9) 100%)"></div>
+        <h3 class="s t-cap" style="left:88px;top:3288.02px;width:528px;">장비마다 흩어진 정보</h3>
+        <div class="s img r" style="left:668px;top:2906.02px;width:584px;height:438px;"><img src="assets/parallax-case/pain-2.jpg" alt="" width="584" height="438" loading="lazy"></div>
+        <div class="s cap" style="left:668px;top:3094.69px;width:584px;height:249.33px;background:linear-gradient(to bottom,rgba(6,10,22,0) 0%,rgba(6,10,22,.03) 10%,rgba(6,10,22,.09) 20%,rgba(6,10,22,.18) 30%,rgba(6,10,22,.31) 42%,rgba(6,10,22,.46) 54%,rgba(6,10,22,.62) 66%,rgba(6,10,22,.76) 78%,rgba(6,10,22,.86) 90%,rgba(6,10,22,.9) 100%)"></div>
+        <h3 class="s t-cap" style="left:696px;top:3288.02px;width:528px;">인계 뒤에 다시 묻는 일</h3>
+        <div class="s img r" style="left:1276px;top:2906.02px;width:584px;height:438px;"><img src="assets/parallax-case/pain-3.jpg" alt="" width="584" height="438" loading="lazy"></div>
+        <div class="s cap" style="left:1276px;top:3094.69px;width:584px;height:249.33px;background:linear-gradient(to bottom,rgba(6,10,22,0) 0%,rgba(6,10,22,.03) 10%,rgba(6,10,22,.09) 20%,rgba(6,10,22,.18) 30%,rgba(6,10,22,.31) 42%,rgba(6,10,22,.46) 54%,rgba(6,10,22,.62) 66%,rgba(6,10,22,.76) 78%,rgba(6,10,22,.86) 90%,rgba(6,10,22,.9) 100%)"></div>
+        <h3 class="s t-cap" style="left:1304px;top:3288.02px;width:528px;">관서에 돌아와 쓰는 기록</h3>
+        <h2 class="s t-h" style="left:60px;top:3556.02px;width:896px;">네 가지 매체</h2>
+        <p class="s t-body" style="left:972px;top:3556.02px;width:701.33px;">무전기, 바디캠, 서류가방, 각종 보고서로 나뉘어 있던 일을 네 개의 매체로<br>다시 정리했습니다. AR 글래스가 남긴 기록을 폴더블 업무폰과 차량, 상황실<br>화면이 이어받아, 쓰는 상황은 달라도 같은 사건은 같은 모습으로 읽힙니다.</p>
+        <div class="s img r" style="left:60px;top:3729.02px;width:432px;height:576px;"><img class="crop" src="assets/parallax-case/value-ar.webp" alt="AR 글래스" width="432" height="648" loading="lazy"></div>
+        <div class="s cap" style="left:60px;top:3943.35px;width:432px;height:361.67px;background:linear-gradient(to bottom,rgba(6,10,22,0) 0%,rgba(6,10,22,.03) 10%,rgba(6,10,22,.09) 20%,rgba(6,10,22,.18) 30%,rgba(6,10,22,.31) 42%,rgba(6,10,22,.46) 54%,rgba(6,10,22,.62) 66%,rgba(6,10,22,.76) 78%,rgba(6,10,22,.86) 90%,rgba(6,10,22,.9) 100%)"></div>
+        <span class="s t-mk" style="left:88px;top:4211.02px;width:376px;">현장 기록</span>
+        <h3 class="s t-mt" style="left:88px;top:4239.02px;width:376px;">AR 글래스</h3>
+        <div class="s img r" style="left:516px;top:3729.02px;width:432px;height:576px;"><img class="crop" src="assets/parallax-case/value-fold.webp" alt="폴더블 업무폰" width="432" height="648" loading="lazy"></div>
+        <div class="s cap" style="left:516px;top:3943.35px;width:432px;height:361.67px;background:linear-gradient(to bottom,rgba(6,10,22,0) 0%,rgba(6,10,22,.03) 10%,rgba(6,10,22,.09) 20%,rgba(6,10,22,.18) 30%,rgba(6,10,22,.31) 42%,rgba(6,10,22,.46) 54%,rgba(6,10,22,.62) 66%,rgba(6,10,22,.76) 78%,rgba(6,10,22,.86) 90%,rgba(6,10,22,.9) 100%)"></div>
+        <span class="s t-mk" style="left:544px;top:4211.02px;width:376px;">사건 기록 조회</span>
+        <h3 class="s t-mt" style="left:544px;top:4239.02px;width:376px;">폴더블 업무폰</h3>
+        <div class="s img r" style="left:972px;top:3729.02px;width:432px;height:576px;"><img class="crop" src="assets/parallax-case/value-car.webp" alt="차량용 대시보드" width="432" height="648" loading="lazy"></div>
+        <div class="s cap" style="left:972px;top:3943.35px;width:432px;height:361.67px;background:linear-gradient(to bottom,rgba(6,10,22,0) 0%,rgba(6,10,22,.03) 10%,rgba(6,10,22,.09) 20%,rgba(6,10,22,.18) 30%,rgba(6,10,22,.31) 42%,rgba(6,10,22,.46) 54%,rgba(6,10,22,.62) 66%,rgba(6,10,22,.76) 78%,rgba(6,10,22,.86) 90%,rgba(6,10,22,.9) 100%)"></div>
+        <span class="s t-mk" style="left:1000px;top:4211.02px;width:376px;">이동 중 인계 브리핑</span>
+        <h3 class="s t-mt" style="left:1000px;top:4239.02px;width:376px;">차량용 대시보드</h3>
+        <div class="s img r" style="left:1428px;top:3729.02px;width:432px;height:576px;"><img class="crop" src="assets/parallax-case/value-control.webp" alt="상황실 대시보드" width="432" height="648" loading="lazy"></div>
+        <div class="s cap" style="left:1428px;top:3943.35px;width:432px;height:361.67px;background:linear-gradient(to bottom,rgba(6,10,22,0) 0%,rgba(6,10,22,.03) 10%,rgba(6,10,22,.09) 20%,rgba(6,10,22,.18) 30%,rgba(6,10,22,.31) 42%,rgba(6,10,22,.46) 54%,rgba(6,10,22,.62) 66%,rgba(6,10,22,.76) 78%,rgba(6,10,22,.86) 90%,rgba(6,10,22,.9) 100%)"></div>
+        <span class="s t-mk" style="left:1456px;top:4211.02px;width:376px;">사건별 통합 대응·지원</span>
+        <h3 class="s t-mt" style="left:1456px;top:4239.02px;width:376px;">상황실 대시보드</h3>
+        <h2 class="s t-h" style="left:60px;top:4517.02px;width:896px;">디자인 시스템</h2>
+        <div class="s card" style="left:60px;top:4609.02px;width:888px;height:691.2px;background:#fff"></div>
+        <div class="s card" style="left:972px;top:4609.02px;width:888px;height:691.2px;background:#1647fa"></div>
+        <div class="s fig" style="left:361.92px;top:4849.32px;width:284.16px;height:210.6px;"><img src="assets/parallax-case/fig/logo-mark.svg" alt="" width="284.16" height="210.6" loading="lazy"></div>
+        <div class="s fig" style="left:1096.33px;top:4928.18px;width:639.21px;height:52.88px;"><img src="assets/parallax-case/fig/logo-lockup.svg" alt="" width="639.21" height="52.88" loading="lazy"></div>
+        <div class="s key" style="left:60px;top:5324.22px;width:1800px;height:259.2px;background:linear-gradient(to bottom,#1949FA,#EFF3FF);border-radius:10.67px 10.67px 0 0"></div>
+        <p class="s t-hex" style="left:92px;top:5528.42px;width:124.28px;color:#0d1826">Key Color</p>
+        <p class="s t-hex" style="left:1748.75px;top:5528.42px;width:117.25px;color:#0d1826">#1647FA</p>
+        <div class="s sw" style="left:60px;top:5583.42px;width:180px;height:216px;background:#04102F;"></div>
+        <p class="s t-hex" style="left:76px;top:5763.42px;width:110px;color:#fff">#04102F</p>
+        <div class="s sw" style="left:240px;top:5583.42px;width:180px;height:216px;background:#081A58;"></div>
+        <p class="s t-hex" style="left:256px;top:5763.42px;width:110px;color:#fff">#081A58</p>
+        <div class="s sw" style="left:420px;top:5583.42px;width:180px;height:216px;background:#0D2A94;"></div>
+        <p class="s t-hex" style="left:436px;top:5763.42px;width:110px;color:#fff">#0D2A94</p>
+        <div class="s sw" style="left:600px;top:5583.42px;width:180px;height:216px;background:#1138C4;"></div>
+        <p class="s t-hex" style="left:616px;top:5763.42px;width:110px;color:#fff">#1138C4</p>
+        <div class="s sw" style="left:780px;top:5583.42px;width:180px;height:216px;background:#1647FA;"></div>
+        <p class="s t-hex" style="left:796px;top:5763.42px;width:110px;color:#fff">#1647FA</p>
+        <div class="s sw" style="left:960px;top:5583.42px;width:180px;height:216px;background:#4F75FB;"></div>
+        <p class="s t-hex" style="left:976px;top:5763.42px;width:110px;color:#fff">#4F75FB</p>
+        <div class="s sw" style="left:1140px;top:5583.42px;width:180px;height:216px;background:#82A0FC;"></div>
+        <p class="s t-hex" style="left:1156px;top:5763.42px;width:110px;color:#0d1826">#82A0FC</p>
+        <div class="s sw" style="left:1320px;top:5583.42px;width:180px;height:216px;background:#B1C4FD;"></div>
+        <p class="s t-hex" style="left:1336px;top:5763.42px;width:110px;color:#0d1826">#B1C4FD</p>
+        <div class="s sw" style="left:1500px;top:5583.42px;width:180px;height:216px;background:#D8E1FE;"></div>
+        <p class="s t-hex" style="left:1516px;top:5763.42px;width:110px;color:#0d1826">#D8E1FE</p>
+        <div class="s sw" style="left:1680px;top:5583.42px;width:180px;height:216px;background:#EFF3FF;"></div>
+        <p class="s t-hex" style="left:1696px;top:5763.42px;width:110px;color:#0d1826">#EFF3FF</p>
+        <div class="s sw" style="left:60px;top:5799.42px;width:180px;height:216px;background:#0D1826;border-bottom-left-radius:10.67px;"></div>
+        <p class="s t-hex" style="left:76px;top:5979.42px;width:110px;color:#fff">#0D1826</p>
+        <div class="s sw" style="left:240px;top:5799.42px;width:180px;height:216px;background:#172637;"></div>
+        <p class="s t-hex" style="left:256px;top:5979.42px;width:110px;color:#fff">#172637</p>
+        <div class="s sw" style="left:420px;top:5799.42px;width:180px;height:216px;background:#26384C;"></div>
+        <p class="s t-hex" style="left:436px;top:5979.42px;width:110px;color:#fff">#26384C</p>
+        <div class="s sw" style="left:600px;top:5799.42px;width:180px;height:216px;background:#3A4E65;"></div>
+        <p class="s t-hex" style="left:616px;top:5979.42px;width:110px;color:#fff">#3A4E65</p>
+        <div class="s sw" style="left:780px;top:5799.42px;width:180px;height:216px;background:#566C83;"></div>
+        <p class="s t-hex" style="left:796px;top:5979.42px;width:110px;color:#fff">#566C83</p>
+        <div class="s sw" style="left:960px;top:5799.42px;width:180px;height:216px;background:#758DA6;"></div>
+        <p class="s t-hex" style="left:976px;top:5979.42px;width:110px;color:#fff">#758DA6</p>
+        <div class="s sw" style="left:1140px;top:5799.42px;width:180px;height:216px;background:#9CAFC4;"></div>
+        <p class="s t-hex" style="left:1156px;top:5979.42px;width:110px;color:#0d1826">#9CAFC4</p>
+        <div class="s sw" style="left:1320px;top:5799.42px;width:180px;height:216px;background:#C4D2E0;"></div>
+        <p class="s t-hex" style="left:1336px;top:5979.42px;width:110px;color:#0d1826">#C4D2E0</p>
+        <div class="s sw" style="left:1500px;top:5799.42px;width:180px;height:216px;background:#E3EBF3;"></div>
+        <p class="s t-hex" style="left:1516px;top:5979.42px;width:110px;color:#0d1826">#E3EBF3</p>
+        <div class="s sw" style="left:1680px;top:5799.42px;width:180px;height:216px;background:#F4F8FC;border-bottom-right-radius:10.67px;"></div>
+        <p class="s t-hex" style="left:1696px;top:5979.42px;width:110px;color:#0d1826">#F4F8FC</p>
+        <div class="s card" style="left:60px;top:6039.42px;width:888px;height:691.2px;background:#fff"></div>
+        <div class="s card" style="left:972px;top:6039.42px;width:888px;height:691.2px;background:#fff"></div>
+        <div class="s ln2" style="left:113.33px;top:6630px;width:781.33px;height:1.33px;"></div>
+        <div class="s ln2" style="left:1025.33px;top:6629px;width:781.33px;height:1.33px;"></div>
+        <p class="s pe t-aa" style="left:113.33px;top:6091.42px;width:789.33px;">Aa</p>
+        <p class="s pe t-ln" style="left:113.33px;top:6371.42px;width:789.33px;">FIELD RECORDS,<br>CONNECTED<br>RESPONSE.</p>
+        <p class="s pe t-nm" style="left:113.33px;top:6651.75px;width:789.33px;">Panchang</p>
+        <p class="s pk t-aa" style="left:1025.33px;top:6091.42px;width:789.33px;">가</p>
+        <p class="s pk t-ln" style="left:1025.33px;top:6371px;width:789.33px;">현장의 모든 기록을 모아<br>다음 대응까지 하나의 흐름으로<br>빠르고 정확하게 연결합니다</p>
+        <p class="s pk t-nm" style="left:1025.33px;top:6650.75px;width:789.33px;">Pretendard</p>
+        <div class="s card" style="left:60px;top:6754.62px;width:1800px;height:691.2px;background:#fff"></div>
+        <div class="s fig" style="left:145.9px;top:6955.16px;width:36px;height:33.39px;"><img src="assets/parallax-case/fig/icon-01.svg" alt="" width="36" height="33.39" loading="lazy"></div>
+        <div class="s fig" style="left:267.58px;top:6950.62px;width:37.58px;height:38.51px;"><img src="assets/parallax-case/fig/icon-02.svg" alt="" width="37.58" height="38.51" loading="lazy"></div>
+        <div class="s fig" style="left:392.04px;top:6955.9px;width:33.64px;height:31.89px;"><img src="assets/parallax-case/fig/icon-03.svg" alt="" width="33.64" height="31.89" loading="lazy"></div>
+        <div class="s fig" style="left:514.77px;top:6954.37px;width:33.12px;height:35.88px;"><img src="assets/parallax-case/fig/icon-04.svg" alt="" width="33.12" height="35.88" loading="lazy"></div>
+        <div class="s fig" style="left:636.03px;top:6954.38px;width:35.55px;height:34.94px;"><img src="assets/parallax-case/fig/icon-05.svg" alt="" width="35.55" height="34.94" loading="lazy"></div>
+        <div class="s fig" style="left:759.61px;top:6955.19px;width:33.33px;height:33.33px;"><img src="assets/parallax-case/fig/icon-06.svg" alt="" width="33.33" height="33.33" loading="lazy"></div>
+        <div class="s fig" style="left:880.08px;top:6953.19px;width:37.33px;height:37.33px;"><img src="assets/parallax-case/fig/icon-07.svg" alt="" width="37.33" height="37.33" loading="lazy"></div>
+        <div class="s fig" style="left:1007px;top:6955.51px;width:28.89px;height:32.68px;"><img src="assets/parallax-case/fig/icon-08.svg" alt="" width="28.89" height="32.68" loading="lazy"></div>
+        <div class="s fig" style="left:1129.89px;top:6958.04px;width:27.62px;height:27.62px;"><img src="assets/parallax-case/fig/icon-09.svg" alt="" width="27.62" height="27.62" loading="lazy"></div>
+        <div class="s fig" style="left:1248.71px;top:6954.38px;width:34.94px;height:34.94px;"><img src="assets/parallax-case/fig/icon-10.svg" alt="" width="34.94" height="34.94" loading="lazy"></div>
+        <div class="s fig" style="left:1372.54px;top:6955.74px;width:32.22px;height:32.22px;"><img src="assets/parallax-case/fig/icon-11.svg" alt="" width="32.22" height="32.22" loading="lazy"></div>
+        <div class="s fig" style="left:1503.52px;top:6955.19px;width:15.22px;height:33.33px;"><img src="assets/parallax-case/fig/icon-12.svg" alt="" width="15.22" height="33.33" loading="lazy"></div>
+        <div class="s fig" style="left:1621.94px;top:6954.73px;width:18.13px;height:34.24px;"><img src="assets/parallax-case/fig/icon-13.svg" alt="" width="18.13" height="34.24" loading="lazy"></div>
+        <div class="s fig" style="left:1749.63px;top:6954.73px;width:18.13px;height:34.24px;"><img src="assets/parallax-case/fig/icon-14.svg" alt="" width="18.13" height="34.24" loading="lazy"></div>
+        <div class="s fig" style="left:145.69px;top:7081.49px;width:36.01px;height:36.11px;"><img src="assets/parallax-case/fig/icon-15.svg" alt="" width="36.01" height="36.11" loading="lazy"></div>
+        <div class="s fig" style="left:285.01px;top:7085.39px;width:2.72px;height:28.83px;"><img src="assets/parallax-case/fig/icon-16.svg" alt="" width="2.72" height="28.83" loading="lazy"></div>
+        <div class="s fig" style="left:392.74px;top:7081.8px;width:32.22px;height:36px;"><img src="assets/parallax-case/fig/icon-17.svg" alt="" width="32.22" height="36" loading="lazy"></div>
+        <div class="s fig" style="left:514.62px;top:7086.15px;width:33.42px;height:29.53px;"><img src="assets/parallax-case/fig/icon-18.svg" alt="" width="33.42" height="29.53" loading="lazy"></div>
+        <div class="s fig" style="left:632.7px;top:7087.58px;width:42.22px;height:24.44px;"><img src="assets/parallax-case/fig/icon-19.svg" alt="" width="42.22" height="24.44" loading="lazy"></div>
+        <div class="s fig" style="left:759.61px;top:7082.72px;width:33.33px;height:35.33px;"><img src="assets/parallax-case/fig/icon-20.svg" alt="" width="33.33" height="35.33" loading="lazy"></div>
+        <div class="s fig" style="left:882.2px;top:7080.11px;width:33.1px;height:39.39px;"><img src="assets/parallax-case/fig/icon-21.svg" alt="" width="33.1" height="39.39" loading="lazy"></div>
+        <div class="s fig" style="left:1002.34px;top:7080.91px;width:37.78px;height:37.64px;"><img src="assets/parallax-case/fig/icon-22.svg" alt="" width="37.78" height="37.64" loading="lazy"></div>
+        <div class="s fig" style="left:1131.42px;top:7083.11px;width:28.98px;height:28.98px;"><img src="assets/parallax-case/fig/icon-23.svg" alt="" width="28.98" height="28.98" loading="lazy"></div>
+        <div class="s fig" style="left:1244.38px;top:7086.47px;width:43.61px;height:26.66px;"><img src="assets/parallax-case/fig/icon-24.svg" alt="" width="43.61" height="26.66" loading="lazy"></div>
+        <div class="s fig" style="left:1365.6px;top:7085.08px;width:46.11px;height:29.44px;"><img src="assets/parallax-case/fig/icon-25.svg" alt="" width="46.11" height="29.44" loading="lazy"></div>
+        <div class="s fig" style="left:1493.58px;top:7082.25px;width:35.11px;height:35.11px;"><img src="assets/parallax-case/fig/icon-26.svg" alt="" width="35.11" height="35.11" loading="lazy"></div>
+        <div class="s fig" style="left:1616.06px;top:7082.25px;width:35.11px;height:35.11px;"><img src="assets/parallax-case/fig/icon-27.svg" alt="" width="35.11" height="35.11" loading="lazy"></div>
+        <div class="s fig" style="left:1735.75px;top:7082.44px;width:40.66px;height:34.72px;"><img src="assets/parallax-case/fig/icon-28.svg" alt="" width="40.66" height="34.72" loading="lazy"></div>
+        <div class="s fig" style="left:147.23px;top:7226.36px;width:33.33px;height:2.72px;"><img src="assets/parallax-case/fig/icon-29.svg" alt="" width="33.33" height="2.72" loading="lazy"></div>
+        <div class="s fig" style="left:269.71px;top:7209.72px;width:33.33px;height:36.25px;"><img src="assets/parallax-case/fig/icon-30.svg" alt="" width="33.33" height="36.25" loading="lazy"></div>
+        <div class="s fig" style="left:390.86px;top:7211.05px;width:36.25px;height:33.33px;"><img src="assets/parallax-case/fig/icon-31.svg" alt="" width="36.25" height="33.33" loading="lazy"></div>
+        <div class="s fig" style="left:512.44px;top:7226.36px;width:37.78px;height:2.72px;"><img src="assets/parallax-case/fig/icon-32.svg" alt="" width="37.78" height="2.72" loading="lazy"></div>
+        <div class="s fig" style="left:644.67px;top:7212.17px;width:18.28px;height:31.11px;"><img src="assets/parallax-case/fig/icon-33.svg" alt="" width="18.28" height="31.11" loading="lazy"></div>
+        <div class="s fig" style="left:763.46px;top:7210.64px;width:25.62px;height:35.08px;"><img src="assets/parallax-case/fig/icon-34.svg" alt="" width="25.62" height="35.08" loading="lazy"></div>
+        <div class="s fig" style="left:882.65px;top:7208.81px;width:32.19px;height:37.75px;"><img src="assets/parallax-case/fig/icon-35.svg" alt="" width="32.19" height="37.75" loading="lazy"></div>
+        <div class="s fig" style="left:1009.22px;top:7210.87px;width:24.02px;height:33.71px;"><img src="assets/parallax-case/fig/icon-36.svg" alt="" width="24.02" height="33.71" loading="lazy"></div>
+        <div class="s fig" style="left:1127.29px;top:7211.3px;width:32.83px;height:32.83px;"><img src="assets/parallax-case/fig/icon-37.svg" alt="" width="32.83" height="32.83" loading="lazy"></div>
+        <div class="s fig" style="left:1251.06px;top:7214.39px;width:30.26px;height:26.66px;"><img src="assets/parallax-case/fig/icon-38.svg" alt="" width="30.26" height="26.66" loading="lazy"></div>
+        <div class="s fig" style="left:1373.53px;top:7214.39px;width:30.26px;height:26.66px;"><img src="assets/parallax-case/fig/icon-39.svg" alt="" width="30.26" height="26.66" loading="lazy"></div>
+        <div class="s fig" style="left:1496.69px;top:7213.28px;width:28.89px;height:28.89px;"><img src="assets/parallax-case/fig/icon-40.svg" alt="" width="28.89" height="28.89" loading="lazy"></div>
+        <div class="s fig" style="left:1621.24px;top:7214.83px;width:25.27px;height:25.27px;"><img src="assets/parallax-case/fig/icon-41.svg" alt="" width="25.27" height="25.27" loading="lazy"></div>
+        <div class="s uikit pl-uikit" style="left:60px;top:7469.82px;width:1800px;height:1483.54px;"> <div data-scene="all" data-w="1800" data-pad="85.3333"></div></div>
+        <h2 class="s t-h" style="left:60px;top:9165.36px;width:896px;">AR 글래스</h2>
+        <p class="s t-body" style="left:972px;top:9165.36px;width:701.33px;">손과 시선을 현장에 둔 채 영상, 음성, 위치를 기록하는 보조 장비입니다.<br>무전 버튼, 아이트래킹, 고개와 손 제스처, 라이다로 조작하며, 오래 본 곳은<br>진하게, 보지 못한 곳은 어둡게 남아 다음 팀이 더 확인할 곳을 알 수 있습니다.</p>
+        <div class="s img r" style="left:60px;top:9338.36px;width:1800px;height:1012.5px;"><video autoplay muted loop playsinline preload="metadata" poster="assets/parallax-case/film-poster.webp" aria-label="AR 글래스 영상"><source src="assets/parallax-case/glasses-hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="assets/parallax-case/glasses.mp4" type="video/mp4"></video></div>
+        <div class="s img r" style="left:60px;top:10374.86px;width:888px;height:1110px;"><img src="assets/parallax-case/card-ptt.jpg" alt="AR 글래스 무전 버튼" width="888" height="1110" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:10374.86px;width:888px;height:1110px;"><img src="assets/parallax-case/card-eye.jpg" alt="AR 글래스 아이트래킹" width="888" height="1110" loading="lazy"></div>
+        <h2 class="s t-h" style="left:60px;top:11696.86px;width:896px;">폴더블 업무폰</h2>
+        <p class="s t-body" style="left:972px;top:11696.86px;width:701.33px;">글래스의 기록을 검토해 상황실과 형사팀에 바로 전송하는 업무폰입니다.<br>접은 바깥 화면에서는 알림과 사건 요약을 확인하고, 펼치면 브리핑과<br>임무, 지도, 메모를 한 화면에서 다루며 본 장면을 시간 순으로 다시 봅니다.</p>
+      </main></div>
+    <section class="pl-pin" id="foldPin" aria-label="폴더블 업무폰 3D">
+      <div class="pl-pin__in">
+        <div class="pl-pin__host" data-fold3d data-pin role="img" aria-label="폴더블 업무폰이 접힌 화면에서 펼친 화면으로 바뀌는 3D 모습"><img src="assets/parallax-case/fold-poster.webp" alt="" width="1500" height="900" loading="lazy"></div>
+      </div>
+    </section>
+    <div class="pl-wrap" style="--h:3261.34px"><main class="pl-stage" aria-label="PARALLAX 상세 이어서">
+        <h2 class="s t-h" style="left:60px;top:212.0px;width:896px;">차량용 대시보드</h2>
+        <p class="s t-body" style="left:972px;top:212.0px;width:701.33px;">도착하기 전에 인수인계를 마치는 이동형 업무 공간입니다. 먼저 도착한<br>경찰의 기록을 이동하며 듣고 보고, 손은 핸들에 둔 채 말로 답합니다.<br>가운데에는 작전 지도를, 양옆에는 상황실 메시지와 현장 인력을 배치했습니다.</p>
+        <div class="s img r proto" data-proto="car" role="group" aria-label="차량용 대시보드 프로토타입" style="left:60px;top:385.0px;width:1800px;height:1008.67px;"><img src="assets/parallax-case/screen-car.webp" alt="차량용 대시보드 작전 지도 화면" width="1800" height="1008.67" loading="lazy"></div>
+        <h2 class="s t-h" style="left:60px;top:1605.67px;width:896px;">상황실 대시보드</h2>
+        <p class="s t-body" style="left:972px;top:1605.67px;width:701.33px;">여러 현장을 함께 살피며 통합 지원하는 작전의 중심입니다. 신고 통화를<br>받아써 접수 초안을 채우고, 사건별 진행 단계와 인력 상태, 지시 수락<br>여부를 비교하며, 공간 3D 기록으로 아직 확인하지 않은 곳을 파악합니다.</p>
+        <div class="s img r proto" data-proto="ctl" role="group" aria-label="상황실 대시보드 프로토타입" style="left:60px;top:1778.67px;width:1800px;height:1058.67px;"><img src="assets/parallax-case/screen-control.webp?v=3" alt="상황실 대시보드 신고 접수 화면" width="1800" height="1058.67" loading="lazy"></div>
+        <h2 class="s t-h t-62" style="left:60px;top:3049.34px;width:896px;">출처 · 라이선스</h2>
+        <p class="s t-body t-62" style="left:972px;top:3049.34px;width:896px;">3D 모형 <a href="https://sketchfab.com/3d-models/samsung-galaxy-z-fold8-dfbcbd3143e644608c758edaa0289db3" target="_blank" rel="noopener">SAMSUNG Galaxy Z Fold8</a>(zhe_kan, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>, 수정), <a href="https://sketchfab.com/3d-models/hyundai-sonata-2024-3fa9a81188344d53b7e2bb893082a3d7" target="_blank" rel="noopener">Hyundai Sonata<br>2024</a>(Nieve5677, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, 수정), <a href="https://sketchfab.com/3d-models/hand-rig-a348cf6087eb4fd98a83b026593823ad" target="_blank" rel="noopener">Hand Rig</a>(CreativeMachine, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, 수정),<br><a href="https://github.com/microsoft/Microsoft-Rocketbox" target="_blank" rel="noopener">Microsoft Rocketbox</a>(MIT, © Microsoft). 지도 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자, © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a>,<br><a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a>. 글꼴 Pretendard(OFL 1.1), Panchang(ITF FFL). 비상업 졸업작품 전시용입니다.</p>
+      </main></div>
+
+    <main class="pl pl-legacy">
       <header class="pl-head">
         <h1 id="parallax-title" class="display-title">PARALLAX</h1>
         <p class="small-copy ko">사건의 시선을 하나의 흐름으로 잇는, 경찰 작전 인계 서비스</p>
@@ -98,20 +279,20 @@
       <div class="pl-sec grid reveal"><h2 class="small-copy">폴더블 업무폰</h2><div class="pl-sec__txt ko"><p>글래스의 기록을 검토해 상황실과 형사팀에 바로 전송하는 업무폰입니다. 접은 바깥 화면에서는 알림과 사건 요약을 확인하고, 펼치면 브리핑과 임무, 지도, 메모를 한 화면에서 다루며 본 장면을 시간 순으로 다시 봅니다.</p></div></div>
 
       <div class="pl-block">
-        <figure class="pl-fig reveal"><img src="assets/parallax-case/screen-fold.webp" alt="폴더블 업무폰 사건 브리핑 화면" width="2700" height="1552" loading="lazy" /></figure>
+        <figure class="pl-fig pl-fold reveal" data-fold3d role="img" aria-label="폴더블 업무폰이 스크롤에 따라 접힌 상태에서 펼쳐지는 3D 모습"><img src="assets/parallax-case/fold-poster.webp" alt="" width="1500" height="900" loading="lazy" /></figure>
       </div>
 
       <div class="pl-sec grid reveal"><h2 class="small-copy">차량용 대시보드</h2><div class="pl-sec__txt ko"><p>도착하기 전에 인수인계를 마치는 이동형 업무 공간입니다. 먼저 도착한 경찰의 기록을 이동하며 듣고 보고, 손은 핸들에 둔 채 말로 답합니다. 가운데에는 작전 지도를, 양옆에는 상황실 메시지와 현장 인력을 배치했습니다.</p></div></div>
 
       <div class="pl-block">
-        <figure class="pl-fig reveal"><img src="assets/parallax-case/screen-car.webp" alt="차량용 대시보드 작전 지도 화면" width="2700" height="1513" loading="lazy" /></figure>
+        <figure class="pl-fig pl-proto reveal" data-proto="car" role="group" aria-label="차량용 대시보드 프로토타입"><img src="assets/parallax-case/screen-car.webp" alt="차량용 대시보드 작전 지도 화면" width="2700" height="1513" loading="lazy" /></figure>
         
       </div>
 
       <div class="pl-sec grid reveal"><h2 class="small-copy">상황실 대시보드</h2><div class="pl-sec__txt ko"><p>여러 현장을 함께 살피며 통합 지원하는 작전의 중심입니다. 신고 통화를 받아써 접수 초안을 채우고, 사건별 진행 단계와 인력 상태, 지시 수락 여부를 비교하며, 공간 3D 기록으로 아직 확인하지 않은 곳을 파악합니다.</p></div></div>
 
       <div class="pl-block">
-        <figure class="pl-fig reveal"><img src="assets/parallax-case/screen-control.webp" alt="상황실 대시보드 신고 접수 화면" width="2700" height="1588" loading="lazy" /></figure>
+        <figure class="pl-fig pl-proto reveal" data-proto="ctl" role="group" aria-label="상황실 대시보드 프로토타입"><img src="assets/parallax-case/screen-control.webp?v=3" alt="상황실 대시보드 신고 접수 화면" width="2700" height="1588" loading="lazy" /></figure>
         
       </div>
 
@@ -122,6 +303,8 @@
 
     <script src="dipz.js?v=20261208-theme8"></script>
     <script src="assets/parallax-case/uikit/kit.js"></script>
-    <script src="pl-uikit.js?v=4"></script>
-  </body>
+    <script src="pl-uikit.js?v=5"></script>
+  <script src="pl-fold.js?v=11" defer></script>
+<script src="pl-proto.js?v=3" defer></script>
+</body>
 </html>
