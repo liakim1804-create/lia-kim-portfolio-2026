@@ -518,7 +518,7 @@ dd {
 .works-grid { display: flex; flex-wrap: wrap; column-gap: 28px; row-gap: 180px; }
 .works-grid .wcard2 { flex: 1 1 600px; min-width: 0; margin-top: 0;
   transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1), flex-grow .7s cubic-bezier(.22, 1, .36, 1), flex-basis .7s cubic-bezier(.22, 1, .36, 1); }
-.works-grid .wcard2:hover { flex-grow: 4; }
+.works-grid .wcard2:hover { flex-grow: 1.8; }
 .wcard2.slot-a { order: 1; }
 .wcard2.slot-b { order: 2; }
 .wcard2.slot-c { order: 3; }
@@ -527,7 +527,7 @@ dd {
 .works-grid:not(:has(.slot-b)) .wcard2.slot-a,
 .works-grid:not(:has(.slot-d)) .wcard2.slot-c { flex: 0 0 896px; }
 .works-grid:not(:has(.slot-b)) .wcard2.slot-a:hover,
-.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 1074px; }
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 960px; }
 /* 높이는 고정: 폭만 바뀌어서 아래 줄이 밀리지 않음 */
 .works-grid .wcard2 .wthumb.wthumb { aspect-ratio: auto; height: 597px; }
 .works-grid .wthumb--mark img { padding: 190px 0; }
@@ -578,7 +578,7 @@ dd {
 .works-grid:not(:has(.slot-b)) .wcard2.slot-a,
 .works-grid:not(:has(.slot-d)) .wcard2.slot-c { flex-basis: 900px; }
 .works-grid:not(:has(.slot-b)) .wcard2.slot-a:hover,
-.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 1080px; }
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 970px; }
 .works-grid .wcard2 .wthumb.wthumb { height: 600px; }
 .works-grid .wthumb--mark img { padding: 192px 0; }
 .works-title { left: 1276px; }
@@ -640,7 +640,7 @@ dd {
 .works-grid:not(:has(.slot-b)) .wcard2.slot-a,
 .works-grid:not(:has(.slot-d)) .wcard2.slot-c { flex-basis: 888px; }
 .works-grid:not(:has(.slot-b)) .wcard2.slot-a:hover,
-.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 1060px; }
+.works-grid:not(:has(.slot-d)) .wcard2.slot-c:hover { flex-basis: 950px; }
 .works-grid .wcard2 .wthumb.wthumb { height: 592px; }
 #works .works-filter, #works .works-filter button { width: 584px; }
 .showcase__frame { width: min(93.75vw, 1800px); }
@@ -804,7 +804,7 @@ body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(
    쫀득한 인터랙션: 살짝 지나쳤다가 돌아오는 탄성
    ========================================================= */
 :root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
-.works-grid .wcard2 { transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1), flex-grow 1s cubic-bezier(.34, 1.42, .5, 1), flex-basis 1s cubic-bezier(.34, 1.42, .5, 1); }
+.works-grid .wcard2 { transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1), flex-grow 1s cubic-bezier(.34, 1.12, .5, 1), flex-basis 1s cubic-bezier(.34, 1.12, .5, 1); }
 .wmeta__tags span { scale: .8; transition: opacity .3s ease, translate .6s var(--spring), scale .6s var(--spring); }
 .wcard2:hover .wmeta__tags span, .wcard2:focus-visible .wmeta__tags span { scale: 1; }
 @media (hover: none) { .wmeta__tags span { scale: 1; } }
@@ -863,7 +863,7 @@ body:has(.showcase:not([hidden])) #about { height: max(1264px, calc(100vh / var(
 .hero-preview img.is-mark { inset: 30%; width: 40%; height: 40%; object-fit: contain; }
 .hero-preview img.is-active { visibility: visible; }
 .has-preview #about { margin-top: 320px; } /* 프리뷰 → ABOUT 간격을 About → WORKS 간격(약 480px)과 같게 */
-.works-grid .wcard2 .wthumb.wthumb--dipz img { scale: 1; translate: none !important; object-position: 58% 42%; } /* DipZ 목업: 호버해도 두 휴대폰이 잘리지 않게(확대·패럴랙스 끔) */
+.works-grid .wcard2 .wthumb.wthumb--dipz img { scale: 1; translate: none !important; object-position: 50% 42%; } /* DipZ 목업: 호버해도 두 휴대폰이 잘리지 않게(확대·패럴랙스 끔) */
 
 /* Skills: 툴 이름 대신 역량으로 두 줄 표기 */
 .about-facts > div.about-facts__skills { height: auto; align-items: baseline; padding: calc(6px / var(--site-scale, 1)) 0; }
@@ -931,3 +931,6 @@ html.theme-wave::view-transition-old(root),
 html.theme-wave::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 html.theme-wave::view-transition-old(root) { z-index: 0; }
 html.theme-wave::view-transition-new(root) { z-index: 1; }
+
+/* 맨 위로 이동(#top)할 때 메뉴바에 포커스 테두리(흰 줄)가 뜨지 않게 */
+.bar, .bar:focus, .bar:focus-visible, .bar:target { outline: none; }

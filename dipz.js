@@ -50,7 +50,10 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   };
   const track = (value) => { if (value !== near) { near = value; update(); } };
   window.addEventListener('mousemove', (e) => track(e.clientY < Math.max(96, bar.offsetHeight)), { passive: true });
-  document.documentElement.addEventListener('mouseleave', (e) => { if (e.clientY > 0) track(false); });
+  // 마우스가 창 밖으로 나가면(위쪽 가장자리로 나가도) 항상 '가까이 없음'으로 — 남아 있으면 스크롤할 때 메뉴바가 검은 배경으로 튀어나옴
+  document.documentElement.addEventListener('mouseleave', () => track(false));
+  window.addEventListener('blur', () => track(false));
+  document.addEventListener('visibilitychange', () => track(false));
   window.addEventListener('scroll', update, { passive: true });
   update();
 })();

@@ -2,3 +2,10 @@
 .hero--photo { background: #0a1421; }
 .hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero--photo .hero__text { z-index: 1; }
+
+/* 상세(1920 스테이지) 화면에서는 메뉴바가 흰 배경 위에 놓이므로 라이트 모드 글자색을 본문색으로 */
+@media (min-width: 1001px) {
+  html[data-theme="light"] body:has(.pl-stage) .bar:not(.is-peek):not(.is-hidden),
+  html[data-theme="light"] body:has(.pl-stage) .bar:not(.is-peek):not(.is-hidden) a { color: var(--foreground); }
+  html[data-theme="light"] body:has(.pl-stage) .bar:not(.is-peek):not(.is-hidden) a:hover { color: var(--muted); }
+}

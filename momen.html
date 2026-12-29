@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>MOMEN — Lia Kim Portfolio 2026</title>
     <meta name="description" content="MOMEN — 좌석에 앉는 순간부터 여행지에 도착한 이후까지, 비행기 안과 밖의 시간을 하나의 여정으로 잇는 항공사 IFE 서비스. Service Design, 2026." />
-    <link rel="stylesheet" href="dipz.css?v=20261226-light" />
-    <link rel="stylesheet" href="momen.css" />
+    <link rel="stylesheet" href="dipz.css?v=20261228-bar3" />
+    <link rel="stylesheet" href="momen.css?v=2" />
+    <link rel="stylesheet" href="parallax.css?v=20261228-go2" />
+    <script>/* 1920 기준 디자인을 화면 폭에 맞춰 균등 확대·축소 */(function(){var d=document.documentElement,f=function(){d.style.setProperty("--ps",(d.clientWidth||window.innerWidth)/1920)};f();addEventListener("resize",f);addEventListener("load",f);})();</script>
     <script>
       /* 저장해 둔 화면 모드(라이트/다크)를 첫 화면이 그려지기 전에 적용. 기본은 라이트 */
       (function () { try { if (localStorage.getItem('lia:theme') !== 'dark') document.documentElement.dataset.theme = 'light'; } catch (x) { document.documentElement.dataset.theme = 'light'; } })();
@@ -25,22 +27,90 @@
       </nav>
     </header>
 
-    <main>
-      <!-- HERO -->
-      <section class="hero hero--photo" aria-labelledby="momen-title">
-        <img class="hero__photo" src="assets/momen.webp" alt="MOMEN — 비행기 창밖의 구름" />
-        <div class="hero__text">
-          <p class="small-copy ko">비행기 안과 밖의 모든 시간을, 하나의 여정으로</p>
-          <h1 id="momen-title" class="hero__title">MOMEN</h1>
-        </div>
-      </section>
+    <section class="hero hero--photo pl-hero" aria-labelledby="momen-title">
+      <img class="hero__photo" src="assets/momen.webp?v=3" alt="MOMEN — 좌석 모니터의 탑승 환영 화면" />
+      <h1 id="momen-title" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap">MOMEN</h1>
+    </section>
+
+    <div class="pl-wrap" style="--h:17630.61px;--cut:1370.5px"><main class="pl-stage" aria-label="MOMEN 상세">
+
+        <p class="s t-body" style="left:60px;top:1490.5px;width:840px;">MOMEN은 좌석에 앉는 순간부터 여행지에 도착한 이후까지, 비행기 안과<br>밖의 모든 시간을 하나의 여정으로 잇는 항공사 IFE 서비스입니다.</p>
+        <p class="s t-body" style="left:60px;top:1580.42px;width:840px;">정해진 기능을 오가는 기존 IFE와 달리, 승객의 시간과 상황에 맞춰 필요한 경험이<br>자연스럽게 이어지도록 설계했습니다. 이륙부터 기내, 착륙 이후 여행지까지<br>시간이 끊기지 않는 하나의 흐름으로 이어지는 경험을 목표로 했습니다.</p>
+        <p class="s t-lbl" style="left:972px;top:1496.5px;width:440px;">분야</p>
+        <p class="s t-val" style="left:1428px;top:1496.5px;width:432px;">서비스 디자인</p>
+        <div class="s ln" style="left:972px;top:1534.5px;width:888px;height:0.67px;"></div>
+        <p class="s t-lbl" style="left:972px;top:1555.17px;width:440px;">프로젝트</p>
+        <p class="s t-val" style="left:1428px;top:1555.17px;width:432px;">개인</p>
+        <div class="s ln" style="left:972px;top:1593.17px;width:888px;height:0.67px;"></div>
+        <p class="s t-lbl" style="left:972px;top:1613.84px;width:440px;">매체</p>
+        <p class="s t-val" style="left:1428px;top:1613.84px;width:432px;">기내 모니터, 모바일</p>
+        <div class="s ln" style="left:972px;top:1651.84px;width:888px;height:0.67px;"></div>
+        <p class="s t-lbl" style="left:972px;top:1672.51px;width:440px;">연도</p>
+        <p class="s t-val" style="left:1428px;top:1672.51px;width:432px;">2026</p>
+        <div class="s ln" style="left:972px;top:1710.51px;width:888px;height:0.67px;"></div>
+        <p class="s t-lbl" style="left:972px;top:1731.18px;width:440px;">결과물</p>
+        <p class="s t-val" style="left:1428px;top:1731.18px;width:432px;">기내 화면, 프로토타입, 웹</p>
+        <div class="s ln" style="left:972px;top:1769.18px;width:888px;height:0.67px;"></div>
+        <div class="s go-row" style="left:0;top:1898.87px;width:1920px;height:53.33px"><a class="go" href="momen-showing-v2/index.html" target="_blank" rel="noopener"><span class="go__t">Visit Website</span><svg class="go__a" viewBox="0 0 12 12" width="15" height="15" aria-hidden="true"><path d="M11 1.4 1 11.4M11 9.73V1.4H2.67" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <h2 class="s t-h " style="left:60px;top:2189.53px;width:896px;">기획 배경</h2>
+        <p class="s t-body " style="left:972px;top:2189.53px;width:896px;">긴 비행 동안 승객은 같은 좌석에 앉아 있지만, 기존 IFE는 영화와 지도 같은<br>기능 목록만 보여 줄 뿐 지금 필요한 일을 먼저 건네지 못했습니다.</p>
+        <p class="s t-body " style="left:972px;top:2279.45px;width:896px;">탑승 전의 공항과 비행 중의 객실, 도착 이후의 여행지를 따로 보지 않고, 승객의<br>시간이 끊기지 않는 하나의 여정으로 다시 설계하는 데서 출발했습니다.</p>
+        <div class="s img r" style="left:60px;top:2421.37px;width:888px;height:691.2px;"><img src="momen-showing-v2/img/core-airport.webp" alt="해 질 녘 공항 터미널" width="888" height="691.2" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:2421.37px;width:888px;height:691.2px;"><img src="momen-showing-v2/img/core-cabin.webp" alt="불빛이 새어 나오는 객실 창" width="888" height="691.2" loading="lazy"></div>
+        <h2 class="s t-h " style="left:60px;top:3324.57px;width:896px;">서비스 구조</h2>
+        <p class="s t-body " style="left:972px;top:3324.57px;width:896px;">MOMEN은 즐기기, 쉬기, 일하기, 도착 준비, 여행 다섯 가지 모드로<br>구성됩니다. 승객이 모드를 고르면 화면의 흐름과 알림이 지금 상황에 맞게 바뀝니다.</p>
+        <p class="s t-body " style="left:972px;top:3414.49px;width:896px;">홈 화면은 모드 카드 하나만 남겨 단순하게 유지하고, 남은 시간과 식사,<br>도착 시각은 우상단 알약으로 언제든 확인할 수 있게 했습니다.</p>
+        <div class="s img r" style="left:60px;top:3556.41px;width:1800px;height:1012.5px;"><img src="momen-showing-v2/img/ife-mode-work.jpg" alt="MOMEN 모드 선택 홈 화면" width="1800" height="1012.5" loading="lazy"></div>
+        <div class="s img r" style="left:60px;top:4592.91px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-mode-enjoy.jpg" alt="즐기기 모드" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:4592.91px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-mode-rest.jpg" alt="쉬기 모드" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:60px;top:5116.41px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-mode-prepare.jpg" alt="도착 준비 모드" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:5116.41px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-mode-travel.jpg" alt="여행 모드" width="888" height="499.5" loading="lazy"></div>
+        <h2 class="s t-h " style="left:60px;top:5827.91px;width:896px;">탑승과 이륙</h2>
+        <p class="s t-body " style="left:972px;top:5827.91px;width:896px;">좌석에 앉으면 이름을 부르며 맞이하고, 도착까지 남은 시간과<br>식사, 착륙 시각이 한 줄의 타임라인에 놓입니다.</p>
+        <p class="s t-body " style="left:972px;top:5917.83px;width:896px;">지금 날고 있는 항로와 남은 거리, 고도와 속도는 비행 정보 화면에서 지구본 위에 한눈에 볼 수 있습니다.</p>
+        <div class="s img r" style="left:60px;top:6028.79px;width:1800px;height:1012.5px;"><img src="momen-showing-v2/img/ife-onboarding.jpg" alt="탑승 환영 화면" width="1800" height="1012.5" loading="lazy"></div>
+        <div class="s img r" style="left:60px;top:7065.29px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-timeline.jpg" alt="도착까지 남은 시간 타임라인" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:7065.29px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-flightinfo.jpg" alt="비행 정보 지구본 화면" width="888" height="499.5" loading="lazy"></div>
+        <h2 class="s t-h " style="left:60px;top:7776.79px;width:896px;">기내에서</h2>
+        <p class="s t-body " style="left:972px;top:7776.79px;width:896px;">영화와 드라마, 음악, 게임을 한 화면에 모아 두고, 보던 화면 위로<br>식사 주문과 승무원 호출, 설정을 바로 꺼내 쓸 수 있습니다.</p>
+        <p class="s t-body " style="left:972px;top:7866.71px;width:896px;">기능이 화면을 가리지 않도록 작은 패널로 열고 닫아, 보던 콘텐츠의 흐름이 끊기지 않게 했습니다.</p>
+        <div class="s img r" style="left:60px;top:7977.67px;width:1800px;height:1012.5px;"><img src="momen-showing-v2/img/ife-enjoy-home.webp" alt="즐기기 홈 화면" width="1800" height="1012.5" loading="lazy"></div>
+        <div class="s img r" style="left:60px;top:9014.17px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-enjoy-player.webp" alt="영상 재생 화면" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:9014.17px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-meal.jpg" alt="식사 주문 패널" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:60px;top:9537.67px;width:888px;height:691.2px;"><img src="momen-showing-v2/img/feat-call.webp" alt="승무원 호출 패널" width="888" height="691.2" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:9537.67px;width:888px;height:691.2px;"><img src="momen-showing-v2/img/feat-settings.webp" alt="설정 패널" width="888" height="691.2" loading="lazy"></div>
+        <h2 class="s t-h " style="left:60px;top:10440.87px;width:896px;">기내 면세점</h2>
+        <p class="s t-body " style="left:972px;top:10440.87px;width:896px;">좌석에서 천천히 둘러보고 미리 담아 두는 면세점입니다. 추천 상품과 전체<br>상품을 나누고, 도착 전에 결제를 마치면 필요한 물건이 바로 준비됩니다.</p>
+        <div class="s img r" style="left:60px;top:10613.87px;width:1800px;height:1012.5px;"><img src="momen-showing-v2/img/ife-shop.webp" alt="기내 면세점 화면" width="1800" height="1012.5" loading="lazy"></div>
+        <div class="s img r" style="left:60px;top:11650.37px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-prepare.jpg" alt="면세점 전체 상품 목록" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:11650.37px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-settings.jpg" alt="좌석 설정 패널" width="888" height="499.5" loading="lazy"></div>
+        <h2 class="s t-h " style="left:60px;top:12361.87px;width:896px;">여행 준비</h2>
+        <p class="s t-body " style="left:972px;top:12361.87px;width:896px;">착륙이 가까워지면 파리에서의 하루를 미리 그려 볼 수 있습니다. 가 볼<br>만한 곳을 담고 일정과 현지 정보를 한 흐름으로 정리합니다.</p>
+        <p class="s t-body " style="left:972px;top:12451.79px;width:896px;">입국 서류와 수하물, eSIM까지 도착 직후 해야 할 일을<br>미리 끝내도록 도와, 공항에서의 시간을 줄였습니다.</p>
+        <div class="s img r" style="left:60px;top:12593.71px;width:1800px;height:1012.5px;"><img src="momen-showing-v2/img/ife-trip.webp" alt="파리 여행 일정 화면" width="1800" height="1012.5" loading="lazy"></div>
+        <div class="s img r" style="left:60px;top:13630.21px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-land-home.webp" alt="도착 준비 홈 화면" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:13630.21px;width:888px;height:499.5px;"><img src="momen-showing-v2/img/ife-land-entry.webp" alt="입국 준비 화면" width="888" height="499.5" loading="lazy"></div>
+        <div class="s img r" style="left:60px;top:14153.71px;width:888px;height:691.2px;"><img src="momen-showing-v2/img/travel-street.jpg" alt="해 질 녘 파리의 거리" width="888" height="691.2" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:14153.71px;width:888px;height:691.2px;"><img src="momen-showing-v2/img/arrival-esim.jpg" alt="창가에서 휴대폰을 보는 손" width="888" height="691.2" loading="lazy"></div>
+        <h2 class="s t-h " style="left:60px;top:15056.91px;width:896px;">착륙 이후</h2>
+        <p class="s t-body " style="left:972px;top:15056.91px;width:896px;">착륙해도 경험은 끝나지 않습니다. 비행기에서 담아 둔 일정과 정보는 승객의<br>휴대폰으로 이어져, 도착한 도시에서도 같은 흐름으로 쓸 수 있습니다.</p>
+        <div class="s img r" style="left:60px;top:15229.91px;width:888px;height:691.2px;"><img src="momen-showing-v2/img/end-airport.webp" alt="도착 후 공항 라운지" width="888" height="691.2" loading="lazy"></div>
+        <div class="s img r" style="left:972px;top:15229.91px;width:888px;height:691.2px;"><img src="momen-showing-v2/img/momen-card-arrive.webp" alt="입국 준비 카드" width="888" height="691.2" loading="lazy"></div>
+        <h2 class="s t-h " style="left:60px;top:16133.11px;width:896px;">프로토타입</h2>
+        <p class="s t-body " style="left:972px;top:16133.11px;width:896px;">실제 좌석 모니터와 같은 화면을 직접 눌러 볼 수 있습니다. 탑승 화면에서<br>시작해 모드와 패널, 여행 준비까지 설계한 흐름을 그대로 따라가 보세요.</p>
+        <div class="s img r proto" style="left:60px;top:16306.11px;width:1800px;height:1012.5px;" data-proto="momen" role="group" aria-label="MOMEN IFE 프로토타입"><img src="momen-showing-v2/img/ife-onboarding.webp" alt="MOMEN 좌석 모니터 프로토타입" width="1800" height="1012.5" loading="lazy"></div>
+        <h2 class="s t-h t-62" style="left:60px;top:17530.61px;width:896px;">출처 · 라이선스</h2>
+        <p class="s t-body t-62" style="left:972px;top:17530.61px;width:896px;">기내 화면과 사진은 직접 제작하거나 생성했으며, 항공사 · 공항과 관계없는 비상업 학생 과제입니다.</p>
+      </main></div>
+
+    <main class="pl-legacy">
 
       <!-- DESCRIPTION -->
       <section class="desc grid" aria-label="프로젝트 설명">
         <div class="desc__txt">
           <div class="desc__ko ko reveal">
             <p>MOMEN은 좌석에 앉는 순간부터 여행지에 도착한 이후까지, 비행기 안과 밖의 모든 시간을 하나의 여정으로 잇는 항공사 IFE 서비스입니다.</p>
-            <p>정해진 기능을 오가는 기존 IFE와 달리, 승객의 시간과 상황에 맞춰 필요한 경험이 자연스럽게 이어지도록 설계했습니다. 탑승 전부터 이륙, 기내, 착륙 이후까지 하나의 흐름으로 이어지는 경험을 목표로 했습니다.</p>
+            <p>정해진 기능을 오가는 기존 IFE와 달리, 승객의 시간과 상황에 맞춰 필요한 경험이 자연스럽게 이어지도록 설계했습니다. 이륙부터 기내, 착륙 이후 여행지까지 시간이 끊기지 않는 하나의 흐름으로 이어지는 경험을 목표로 했습니다.</p>
           </div>
           <div class="desc__en reveal" lang="en">
             <p>MOMEN is an airline IFE service that connects all the time inside and outside the aircraft into one journey, from the moment you take your seat to after you arrive at your destination.</p>
@@ -51,6 +121,7 @@
         <dl class="desc__meta small-copy reveal">
           <div><dt>Category</dt><dd>Service Design</dd></div>
           <div><dt>Project</dt><dd>Individual</dd></div>
+          <div><dt>Medium</dt><dd>In-flight Monitor, Mobile</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
           <div><dt>Output</dt><dd>In-flight Screen, Prototype, Web</dd></div>
         </dl>
@@ -58,12 +129,14 @@
 
       <!-- GO TO WEBSITE -->
       <div class="go-wrap">
-        <a class="go" href="momen-site/index.html">Visit Website <svg class="ico" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M11 1.4 1 11.4M11 9.73V1.4H2.67" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="go" href="momen-showing-v2/index.html">Visit Website <svg class="ico" viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path d="M11 1.4 1 11.4M11 9.73V1.4H2.67" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </main>
 
-    <a class="to-top small-copy" href="#top" aria-label="맨 위로">TOP <svg class="ico" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M6 11V1M1.5 5.5 6 1l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="to-top small-copy" href="#top" aria-label="맨 위로">TOP <svg class="ico" viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path d="M6 11V1M1.5 5.5 6 1l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 
-    <script src="dipz.js?v=20261226-theme"></script>
+    <script src="dipz.js?v=20261228-bar"></script>
+    <script src="pl-lines.js?v=3" defer></script>
+    <script src="pl-proto.js?v=4" defer></script>
   </body>
 </html>

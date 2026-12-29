@@ -27,3 +27,13 @@
 .pola .pola-ds .pola-type { grid-template-rows: auto auto 1fr; align-content: stretch; }
 .pola-type .pl-type__line { margin-top: clamp(16px, 4vw, 64px); }
 .pola-type .pl-type__name { align-self: end; }
+
+/* ---- 1920 디자인 시스템(PARALLAX와 동일) 데스크톱 구성 ---- */
+@media (min-width: 1001px) {
+  .pl-stage .pola-big, .pl-stage .pola-ln, .pl-stage .pola-nm { font-family: "Wanted Sans Variable", "Wanted Sans", var(--font-ko), sans-serif; color: #0d0d0d; }
+  .pl-stage .pola-big { font-weight: 500; font-size: 112px; line-height: 1.05; letter-spacing: -0.03em; }
+  .pl-stage .pola-ln { font-weight: 400; font-size: 42.24px; line-height: 1.35; letter-spacing: -0.01em; }
+  .pl-stage .pola-nm { font-weight: 400; font-size: 20px; line-height: 1.17; }
+  .pl-stage .fig svg.pola-lg { display: block; fill: #0d0d0d; }
+  .pl-stage .img img { object-fit: cover; }
+}

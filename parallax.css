@@ -177,10 +177,23 @@ html[data-theme="light"] .pl-logo--light, html[data-theme="light"] .pl-icons { b
    (모든 값은 피그마 px 그대로, --ps = 화면 폭 / 1920). 좁은 화면은 위의 기존 반응형 레이아웃.
    ===================================================================== */
 .pl-wrap { display: none; }
+/* 상단 히어로: 딥즈와 같이 썸네일 위에 제목 */
+.pl-hero { background: #0b0b0e; }
+.pl-hero .hero__photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.pl-hero .hero__text { z-index: 1; }
+/* 사진 위 메뉴바는 어떤 테마에서도 흰색 (스크롤 후 열린 바만 바탕색 따름) */
+html body:has(.pl-hero) .bar:not(.is-peek):not(.is-hidden),
+html body:has(.pl-hero) .bar:not(.is-peek):not(.is-hidden) a,
+html[data-theme="light"] body:has(.pl-hero) .bar:not(.is-peek):not(.is-hidden),
+html[data-theme="light"] body:has(.pl-hero) .bar:not(.is-peek):not(.is-hidden) a { color: #fff; }
+html body:has(.pl-hero) .bar:not(.is-peek):not(.is-hidden) .theme-toggle span { background: #fff; }
+/* 호버: 밝은 사진 위에서도 안 사라지게 흰색을 살짝만 죽임(75%) */
+html body:has(.pl-hero) .bar:not(.is-peek):not(.is-hidden) a:hover,
+html[data-theme="light"] body:has(.pl-hero) .bar:not(.is-peek):not(.is-hidden) a:hover { color: rgba(255, 255, 255, 0.75); }
 @media (min-width: 1001px) {
   .pl-legacy { display: none; }
-  .pl-wrap { display: block; position: relative; width: 100%; height: calc(var(--h) * var(--ps, 1)); overflow: hidden; }
-  .pl-stage { position: absolute; left: 0; top: 0; width: 1920px; height: var(--h); scale: var(--ps, 1); transform-origin: 0 0; }
+  .pl-wrap { --cut: 0px; display: block; position: relative; width: 100%; height: calc((var(--h) - var(--cut)) * var(--ps, 1)); overflow: hidden; }
+  .pl-stage { position: absolute; left: 0; top: calc(var(--cut, 0px) * var(--ps, 1) * -1); width: 1920px; height: var(--h); scale: var(--ps, 1); transform-origin: 0 0; }
   .pl-stage .s { position: absolute; margin: 0; box-sizing: border-box; color: var(--foreground); white-space: pre; }
   .pl-stage a { color: inherit; text-decoration: none; }
   .pl-stage .s * { letter-spacing: inherit; } /* 링크 등 안쪽 글자도 바깥 글자와 같은 자간 */
@@ -189,6 +202,9 @@ html[data-theme="light"] .pl-logo--light, html[data-theme="light"] .pl-icons { b
   /* 글자 */
   .pl-stage .t-title { font: 500 84px/1 "Mona Sans SE", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.01em; }
   .pl-stage .t-sub { font: 500 24px/1 var(--font-ko); letter-spacing: -0.02em; }
+  .pl-stage .t-head { font: 600 40px/1.28 var(--font-ko); letter-spacing: -0.02em; } /* 상단 큰 문장(2줄) */
+  .pl-stage .t-name { font: 500 20px/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.01em; margin: 0; }
+  .pl-stage .t-sub2 { font: 400 20px/1 var(--font-ko); letter-spacing: -0.02em; }
   .pl-stage .t-body, .pl-stage .t-lbl, .pl-stage .t-val { font: 400 18px/1.72 var(--font-ko); letter-spacing: -0.01em; }
   .pl-stage .t-lbl, .pl-stage .t-val { line-height: 1; }
   .pl-stage .t-lbl { opacity: 0.5; }

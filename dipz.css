@@ -222,3 +222,16 @@ html[data-theme="light"] body:has(.hero--photo) .hero__title { color: #fff; }
 html[data-theme="light"] body:has(.hero--photo) .bar:not(.is-peek):not(.is-hidden),
 html[data-theme="light"] body:has(.hero--photo) .bar:not(.is-peek):not(.is-hidden) a { color: #fff; }
 html[data-theme="light"] body:has(.hero--photo) .bar:not(.is-peek):not(.is-hidden) a:hover { color: rgba(255, 255, 255, 0.6); }
+
+/* 맨 위/아래에서 화면이 탄성으로 늘어나며 메뉴바가 밀려 보이는 현상 방지 */
+html { overscroll-behavior-y: none; }
+
+/* 맨 위로 이동(#top)할 때 메뉴바에 포커스 테두리(흰 줄)가 뜨지 않게 */
+.bar, .bar:focus, .bar:focus-visible, .bar:target { outline: none; }
+
+/* 맨 위로 돌아올 때 메뉴바가 위에서 미끄러져 내려오며 이전 배경(밝은 띠·줄)이 잠깐 남던 문제 → 맨 위에서는 즉시 제자리·투명 */
+.bar:not(.is-hidden):not(.is-peek) { transition: none; background: transparent; transform: none; }
+
+/* 좁은 데스크톱 폭(701~1100px): 직함과 About이 붙지 않게 메뉴 간격을 줄이고, 900px 이하에서는 직함을 숨김 */
+@media (min-width: 701px) and (max-width: 1100px) { .bar__nav { gap: 28px; } }
+@media (min-width: 701px) and (max-width: 900px) { .bar__role { display: none; } }

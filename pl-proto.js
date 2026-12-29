@@ -1,6 +1,7 @@
 /* 차량용·상황실 대시보드: 이미지 대신 실제 프로토타입을 화면 안에서 구동 (카드 근처에 올 때만 불러옴) */
 (() => {
   const SRC = {
+    momen: { keep: true, url: 'momen-showing-v2/prototype/index.html?embed&go=onboarding', w: 1920, settle: 800 },
     car: { settle: 0, keep: true, css: 'html,body{background:transparent!important}.stage__backing,.stage__mockup,.theme-switch{display:none!important}', url: 'proto/가장최신_ui/정리본/순찰차_통제실결/app/index.html?intro=0', w: 4670, ready: '.op__map3d.is-ready', hide: '.theme-switch' },
     ctl: {
       keep: true, rect: [0.0595, 0.0957, 0.8833, 0.806],

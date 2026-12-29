@@ -3,7 +3,7 @@
    guides, the camera snapping from letter to letter while the points settle into place), then a hard cut
    back where it is typed again with a short scale punch and the grid is drawn back in. Needs slogan-path.js. */
 (() => {
-  const canvas = document.getElementById('slogan');
+  const canvas = [...document.querySelectorAll('canvas.slogan')].find(c => c.offsetParent) || document.querySelector('canvas.slogan');
   if (!canvas || typeof SLOGAN_PATH === 'undefined') return;
   const ctx = canvas.getContext('2d');
 
